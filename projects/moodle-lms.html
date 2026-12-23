@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'self'">
+    <title>Moodle LMS Customization: Local Plugins in PHP | Angad Sharma</title>
+    <meta name="description" content="How Angad Sharma extends Moodle 4.1 with three local plugins in PHP: enrollment approval, a report on missed quizzes, a feedback form and a student welcome.">
+    <meta name="author" content="Angad Sharma">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#04060f">
+    <meta name="color-scheme" content="dark light">
+    <link rel="canonical" href="https://angad64553.github.io/projects/moodle-lms.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://angad64553.github.io/projects/moodle-lms.html">
+    <meta property="og:site_name" content="Angad Sharma on GitHub Pages">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:title" content="Moodle LMS Customization: Local Plugins in PHP | Angad Sharma">
+    <meta property="og:description" content="How Angad Sharma extends Moodle 4.1 with three local plugins in PHP: enrollment approval, a report on missed quizzes, a feedback form and a student welcome.">
+    <meta property="og:image" content="https://angad64553.github.io/assets/share/moodle-lms.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Moodle LMS Customization Platform, a project by Angad Sharma, above the horizon of Mars">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Moodle LMS Customization: Local Plugins in PHP | Angad Sharma">
+    <meta name="twitter:description" content="How Angad Sharma extends Moodle 4.1 with three local plugins in PHP: enrollment approval, a report on missed quizzes, a feedback form and a student welcome.">
+    <meta name="twitter:image" content="https://angad64553.github.io/assets/share/moodle-lms.jpg">
+    <meta name="twitter:image:alt" content="Moodle LMS Customization Platform, a project by Angad Sharma, above the horizon of Mars">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/orrery-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/page.css">
+    <script src="../js/theme.js"></script>
+    <script type="module" src="../js/site.js"></script>
+
+    <script type="application/ld+json">
+    [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Angad Sharma",
+                    "item": "https://angad64553.github.io/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Projects",
+                    "item": "https://angad64553.github.io/#projects"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Moodle LMS",
+                    "item": "https://angad64553.github.io/projects/moodle-lms.html"
+                }
+            ]
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareSourceCode",
+            "@id": "https://angad64553.github.io/#project-moodle",
+            "url": "https://angad64553.github.io/projects/moodle-lms.html",
+            "mainEntityOfPage": "https://angad64553.github.io/projects/moodle-lms.html",
+            "codeRepository": "https://github.com/angad64553/LMS-AeroBay",
+            "name": "Moodle LMS Customization Platform",
+            "description": "Moodle 4.1 codebase with custom local plugins for student management, feedback and a dashboard.",
+            "programmingLanguage": [
+                "PHP",
+                "JavaScript"
+            ],
+            "contributor": {
+                "@type": "Person",
+                "@id": "https://angad64553.github.io/#person",
+                "name": "Angad Sharma",
+                "url": "https://angad64553.github.io/"
+            }
+        }
+    ]
+    </script>
+</head>
+<body class="page page-project">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+        <a class="brand" href="../" aria-label="Angad Sharma, home">
+            <span class="brand-mark" aria-hidden="true">AS</span>
+            <span class="brand-name">Angad Sharma</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            <a href="../#about">About</a>
+            <a href="../#experience">Experience</a>
+            <a href="../#skills">Skills</a>
+            <a href="../#projects" aria-current="true">Projects</a>
+            <a href="../#github">GitHub</a>
+            <a href="../#contact">Contact</a>
+            <a href="../resume.html">Résumé</a>
+        </nav>
+        <div class="site-tools">
+            <button class="tool" type="button" data-open-palette aria-label="Search and jump (Control or Command K)"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg><kbd class="tool-key" aria-hidden="true">Ctrl K</kbd></button>
+            <button class="tool" type="button" data-theme-toggle aria-label="Use light reading sections"><svg class="icon icon-day" aria-hidden="true"><use href="../assets/icons.svg#day"/></svg><svg class="icon icon-night" aria-hidden="true"><use href="../assets/icons.svg#night"/></svg></button>
+            <button class="tool menu-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
+        </div>
+        <div class="progress" aria-hidden="true"><i></i></div>
+    </header>
+
+    <main id="main-content">
+        <div class="sky-top">
+            <div class="shell">
+                <nav class="crumbs" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../">Home</a></li>
+                        <li><a href="../#projects">Projects</a></li>
+                        <li><span aria-current="page">Moodle LMS</span></li>
+                    </ol>
+                </nav>
+                <h1>Moodle LMS Customization Platform</h1>
+                <p class="lead">A Moodle 4.1 codebase with the custom work kept in three local plugins: one manages enrollments, one collects feedback and one welcomes students.</p>
+                <div class="actions">
+                    <a class="button button-primary" href="https://github.com/angad64553/LMS-AeroBay" target="_blank" rel="noopener noreferrer">Code on GitHub <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"/></svg></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="sheet sheet-last">
+            <div class="shell">
+                <div class="plate">
+                    <div class="project-figure">
+                        <svg class="system" viewBox="0 0 640 420" role="img" aria-label="Diagram: the Moodle 4.1 core with three local plugins in orbit. local_studentmanagement approves, rejects and reports on enrollments; local_feedback adds a form to the navigation; local_aerobay_dashboard greets students with their course count.">
+                    <defs><radialGradient id="m-1"><stop offset="0.38" stop-color="#ff8a2b" stop-opacity=".5"/><stop offset=".62" stop-color="#ff8a2b" stop-opacity=".12"/><stop offset="1" stop-color="#ff8a2b" stop-opacity="0"/></radialGradient><radialGradient id="m-1c"><stop offset="0" stop-color="#fff0d2"/><stop offset=".62" stop-color="#ffbd6e"/><stop offset="1" stop-color="#ff8a2b"/></radialGradient><radialGradient id="m-2" cx="0.25" cy="0.76" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#c9d8ff"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="m-3" cx="0.83" cy="0.35" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#a9e0ff"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="m-4" cx="0.18" cy="0.33" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#ffd9b0"/><stop offset="1" stop-color="#1c2650"/></radialGradient></defs>
+                    <g class="ring">
+                    <ellipse cx="318" cy="212" rx="112" ry="42" transform="rotate(-11 318 212)"/>
+                    <ellipse cx="318" cy="212" rx="188" ry="76" transform="rotate(-11 318 212)"/>
+                    <ellipse cx="318" cy="212" rx="266" ry="116" transform="rotate(-11 318 212)"/>
+                    </g>
+                    <circle cx="318" cy="212" r="112" fill="url(#m-1)"/><circle cx="318" cy="212" r="46" fill="url(#m-1c)"/>
+                    <text class="hub" x="318" y="213" text-anchor="middle">Moodle</text>
+                    <text class="hub small" x="318" y="231" text-anchor="middle">4.1 core</text>
+                    <circle cx="437.6" cy="88.5" r="14" fill="url(#m-2)"/>
+                    <text class="code" x="437.6" y="44.5" text-anchor="middle">local_studentmanagement</text><text class="note" x="437.6" y="62.5" text-anchor="middle">approve, reject, report</text>
+                    <circle cx="165.4" cy="280.4" r="9" fill="url(#m-3)"/>
+                    <text class="code" x="157.4" y="312.4" text-anchor="middle">local_feedback</text><text class="note" x="157.4" y="330.4" text-anchor="middle">form in the navigation</text>
+                    <circle cx="460.1" cy="288.7" r="7" fill="url(#m-4)"/>
+                    <text class="code" x="482.1" y="318.7" text-anchor="middle">local_aerobay_dashboard</text><text class="note" x="482.1" y="336.7" text-anchor="middle">welcome message</text>
+                </svg>
+                    </div>
+                    <dl>
+                        <div><dt>Type</dt><dd>Public demo codebase</dd></div>
+                        <div><dt>Platform</dt><dd>Moodle 4.1 (LTS)</dd></div>
+                        <div><dt>Built with</dt><dd>PHP, MySQL, JavaScript</dd></div>
+                        <div><dt>Code</dt><dd><a href="https://github.com/angad64553/LMS-AeroBay" target="_blank" rel="noopener noreferrer">LMS-AeroBay</a></dd></div>
+                    </dl>
+                </div>
+
+                <section class="part">
+                    <h2>What each plugin does</h2>
+                    <div class="part-body">
+                        <ul class="points">
+                            <li><strong>local_studentmanagement</strong> adds a “Student Management” link to the course navigation. The page lists the course’s students with their email and enrollment status, and staff approve or reject them there.</li>
+                            <li><strong>local_feedback</strong> adds a “Feedback” link to the site navigation for signed-in users, with a short form that saves a name and a message.</li>
+                            <li><strong>local_aerobay_dashboard</strong> shows students a one-time welcome message with the number of courses they are enrolled in.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="part">
+                    <h2>From pending to active</h2>
+                    <div class="part-body">
+                        <ul class="points">
+                            <li><strong>Pending.</strong> A student whose enrollment is not active yet appears in the list as Pending.</li>
+                            <li><strong>Approve.</strong> One click activates the enrollment. Approving in bulk also sets the start and end dates from the enrollment period of the course.</li>
+                            <li><strong>Reject.</strong> The student is removed through the enrolment plugin that added them, using Moodle’s own API.</li>
+                            <li><strong>Follow up.</strong> A separate report lists enrolled students who have not attempted any quiz.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="part">
+                    <h2>Rejecting through Moodle’s API</h2>
+                    <div class="part-body">
+                        <p>Enrollments can come from different Moodle plugins. The code looks up the one that created the record and asks it to remove the student.</p>
+                        <pre tabindex="0" aria-label="PHP code from bulk_action.php"><code><span class="dim">// local/studentmanagement/bulk_action.php</span>
+$enrol = $DB-&gt;get_record('enrol', ['id' =&gt; $ue-&gt;enrolid]);
+$plugin = enrol_get_plugin($enrol-&gt;enrol);
+
+if ($plugin) {
+    $plugin-&gt;unenrol_user($enrol, $userid);
+}</code></pre>
+                    </div>
+                </section>
+
+                <section class="part">
+                    <h2>Also in the repository</h2>
+                    <div class="part-body">
+                        <p>Moodle itself and three community plugins written by other people: the Moove theme (<code>theme_moove</code>), Configurable Reports (<code>block_configurable_reports</code>) and enrollment on approval (<code>enrol_apply</code>).</p>
+                    </div>
+                </section>
+
+                <section class="part">
+                    <h2>What is not shown</h2>
+                    <div class="part-body">
+                        <p>AeroBay’s production platform and its data are confidential. This public codebase shows the approach, not the live system.</p>
+                    </div>
+                </section>
+
+                <nav class="next" aria-label="More projects">
+                    <a class="next-link" href="techpile-lms.html"><small>Next project</small><strong>Learning Management System <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#right"/></svg></strong></a>
+                    <a class="button" href="../#projects">All projects</a>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell">
+            <a class="footer-return" href="../"><i class="orb orb-sun" aria-hidden="true"></i><span>Return to the Sun<small>Back to the solar system</small></span></a>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="../#about">About</a><a href="../#experience">Experience</a><a href="../#skills">Skills</a><a href="../#projects">Projects</a><a href="../#education">Education</a><a href="../#credentials">Certifications</a><a href="../#github">GitHub</a><a href="../#contact">Contact</a><a href="../resume.html">Résumé</a>
+            </nav>
+            <nav class="footer-social" aria-label="Social profiles">
+                <a href="https://github.com/angad64553" target="_blank" rel="noopener noreferrer me" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg></a>
+                <a href="https://www.linkedin.com/in/angad-sharma-64553-" target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#linkedin"/></svg></a>
+                <a href="https://www.instagram.com/angad.sharma14/" target="_blank" rel="noopener noreferrer me" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#instagram"/></svg></a>
+                <a href="https://www.facebook.com/angad64553" target="_blank" rel="noopener noreferrer me" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#facebook"/></svg></a>
+                <a href="https://wa.me/917052478516" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#whatsapp"/></svg></a>
+                <a href="mailto:angad64553@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mail"/></svg></a>
+            </nav>
+            <p class="footer-note">© <span data-year>2026</span> Angad Sharma. Planet maps courtesy of NASA, JPL, USGS and partners. <a href="portfolio.html">How this site is built</a></p>
+        </div>
+    </footer>
+</body>
+</html>

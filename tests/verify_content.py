@@ -1,4 +1,4 @@
-"""Detect unintended changes to the homepage content.
+"""Detect unintended changes to the content of the indexed pages.
 
 python3 -B tests/verify_content.py            compare with the saved fingerprints
 python3 -B tests/verify_content.py --update   save new ones after an intentional change
@@ -54,13 +54,15 @@ def fingerprints(path):
 if __name__ == '__main__':
     root = Path(__file__).resolve().parents[1]
     saved = root / 'tests/content-fingerprints.json'
-    actual = fingerprints(root / 'index.html')
+    names = ['index.html', 'resume.html', *sorted(str(path.relative_to(root)) for path in (root / 'projects').glob('*.html'))]
+    actual = {name: fingerprints(root / name) for name in names}
     if '--update' in sys.argv[1:]:
         saved.write_text(json.dumps(actual, indent=2) + '\n')
         print(f'Saved new fingerprints to {saved.relative_to(root)}')
         sys.exit(0)
     expected = json.loads(saved.read_text())
-    changed = [key for key in expected if actual[key] != expected[key]]
+    changed = [f'{name}: page added or removed' for name in sorted(set(expected) ^ set(actual))]
+    changed += [f'{name}: {key}' for name in names if name in expected for key in actual[name] if actual[name][key] != expected[name].get(key)]
     if changed:
-        raise SystemExit('Content changed since the last saved fingerprints: ' + ', '.join(changed))
-    print('PASS: text, links, sections, form, metadata, and structured data match the saved fingerprints.')
+        raise SystemExit('Content changed since the last saved fingerprints:\n  - ' + '\n  - '.join(changed))
+    print(f'PASS: text, links, sections, form, metadata and structured data of {len(names)} pages match the saved fingerprints.')

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'self'">
+    <title>Moodle Docker Environment: PHP 8.3, MySQL 8 | Angad Sharma</title>
+    <meta name="description" content="A Docker Compose setup by Angad Sharma for running Moodle locally: PHP 8.3 with Apache in one container, MySQL 8.0 in the other, code mounted from the host.">
+    <meta name="author" content="Angad Sharma">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#04060f">
+    <meta name="color-scheme" content="dark light">
+    <link rel="canonical" href="https://angad64553.github.io/projects/moodle-docker.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://angad64553.github.io/projects/moodle-docker.html">
+    <meta property="og:site_name" content="Angad Sharma on GitHub Pages">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:title" content="Moodle Docker Environment: PHP 8.3, MySQL 8 | Angad Sharma">
+    <meta property="og:description" content="A Docker Compose setup by Angad Sharma for running Moodle locally: PHP 8.3 with Apache in one container, MySQL 8.0 in the other, code mounted from the host.">
+    <meta property="og:image" content="https://angad64553.github.io/assets/share/moodle-docker.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Moodle Docker Environment, a project by Angad Sharma, above the horizon of Mars">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Moodle Docker Environment: PHP 8.3, MySQL 8 | Angad Sharma">
+    <meta name="twitter:description" content="A Docker Compose setup by Angad Sharma for running Moodle locally: PHP 8.3 with Apache in one container, MySQL 8.0 in the other, code mounted from the host.">
+    <meta name="twitter:image" content="https://angad64553.github.io/assets/share/moodle-docker.jpg">
+    <meta name="twitter:image:alt" content="Moodle Docker Environment, a project by Angad Sharma, above the horizon of Mars">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/orrery-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/page.css">
+    <script src="../js/theme.js"></script>
+    <script type="module" src="../js/site.js"></script>
+
+    <script type="application/ld+json">
+    [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Angad Sharma",
+                    "item": "https://angad64553.github.io/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Projects",
+                    "item": "https://angad64553.github.io/#projects"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Moodle Docker",
+                    "item": "https://angad64553.github.io/projects/moodle-docker.html"
+                }
+            ]
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareSourceCode",
+            "@id": "https://angad64553.github.io/#project-docker",
+            "url": "https://angad64553.github.io/projects/moodle-docker.html",
+            "mainEntityOfPage": "https://angad64553.github.io/projects/moodle-docker.html",
+            "codeRepository": "https://github.com/angad64553/aerobay-lms-docker",
+            "name": "Moodle Docker Environment",
+            "description": "Two-container Docker Compose setup for running Moodle locally on PHP 8.3, Apache and MySQL 8.0.",
+            "programmingLanguage": "Dockerfile",
+            "author": {
+                "@type": "Person",
+                "@id": "https://angad64553.github.io/#person",
+                "name": "Angad Sharma",
+                "url": "https://angad64553.github.io/"
+            }
+        }
+    ]
+    </script>
+</head>
+<body class="page page-project">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+        <a class="brand" href="../" aria-label="Angad Sharma, home">
+            <span class="brand-mark" aria-hidden="true">AS</span>
+            <span class="brand-name">Angad Sharma</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            <a href="../#about">About</a>
+            <a href="../#experience">Experience</a>
+            <a href="../#skills">Skills</a>
+            <a href="../#projects" aria-current="true">Projects</a>
+            <a href="../#github">GitHub</a>
+            <a href="../#contact">Contact</a>
+            <a href="../resume.html">Résumé</a>
+        </nav>
+        <div class="site-tools">
+            <button class="tool" type="button" data-open-palette aria-label="Search and jump (Control or Command K)"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg><kbd class="tool-key" aria-hidden="true">Ctrl K</kbd></button>
+            <button class="tool" type="button" data-theme-toggle aria-label="Use light reading sections"><svg class="icon icon-day" aria-hidden="true"><use href="../assets/icons.svg#day"/></svg><svg class="icon icon-night" aria-hidden="true"><use href="../assets/icons.svg#night"/></svg></button>
+            <button class="tool menu-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
+        </div>
+        <div class="progress" aria-hidden="true"><i></i></div>
+    </header>
+
+    <main id="main-content">
+        <div class="sky-top">
+            <div class="shell">
+                <nav class="crumbs" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../">Home</a></li>
+                        <li><a href="../#projects">Projects</a></li>
+                        <li><span aria-current="page">Moodle Docker</span></li>
+                    </ol>
+                </nav>
+                <h1>Moodle Docker Environment</h1>
+                <p class="lead">A Docker Compose setup that runs a Moodle codebase on your own machine, with PHP 8.3 and Apache in one container and MySQL 8.0 in the other.</p>
+                <div class="actions">
+                    <a class="button button-primary" href="https://github.com/angad64553/aerobay-lms-docker" target="_blank" rel="noopener noreferrer">Code on GitHub <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"/></svg></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="sheet sheet-last">
+            <div class="shell">
+                <div class="plate">
+                    <div class="project-figure">
+                        <svg class="system" viewBox="0 0 640 420" role="img" aria-label="Diagram: two containers orbiting each other. The web container runs PHP 8.3 on port 8080 with the moodle and moodledata folders mounted. It depends on the db container, MySQL 8 on port 3307 with its data stored in db-data.">
+                    <defs><radialGradient id="d-1"><stop offset="0.39" stop-color="#ff8a2b" stop-opacity=".5"/><stop offset=".62" stop-color="#ff8a2b" stop-opacity=".12"/><stop offset="1" stop-color="#ff8a2b" stop-opacity="0"/></radialGradient><radialGradient id="d-1c"><stop offset="0" stop-color="#fff0d2"/><stop offset=".62" stop-color="#ffbd6e"/><stop offset="1" stop-color="#ff8a2b"/></radialGradient><radialGradient id="d-2"><stop offset="0.38" stop-color="#3f86ee" stop-opacity=".5"/><stop offset=".62" stop-color="#3f86ee" stop-opacity=".12"/><stop offset="1" stop-color="#3f86ee" stop-opacity="0"/></radialGradient><radialGradient id="d-2c"><stop offset="0" stop-color="#eef6ff"/><stop offset=".62" stop-color="#9ccaff"/><stop offset="1" stop-color="#3f86ee"/></radialGradient><radialGradient id="d-3" cx="0.77" cy="0.74" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#a9bdf5"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="d-4" cx="0.45" cy="0.86" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#a9bdf5"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="d-5" cx="0.77" cy="0.26" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#a9bdf5"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="d-6" cx="0.24" cy="0.25" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#a9bdf5"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="d-7" cx="0.20" cy="0.31" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#a9bdf5"/><stop offset="1" stop-color="#1c2650"/></radialGradient></defs>
+                    <g class="ring">
+                    <ellipse cx="322" cy="203" rx="214" ry="104" transform="rotate(-8 322 203)"/>
+                    <ellipse class="faint" cx="322" cy="203" rx="268" ry="142" transform="rotate(-8 322 203)"/>
+                    </g>
+                    <path class="link" d="M268 211L384 194"/>
+                    <circle cx="214" cy="218" r="112" fill="url(#d-1)"/><circle cx="214" cy="218" r="48" fill="url(#d-1c)"/>
+                    <circle cx="430" cy="188" r="96" fill="url(#d-2)"/><circle cx="430" cy="188" r="40" fill="url(#d-2c)"/>
+                    <text class="hub" x="214" y="219" text-anchor="middle">web</text>
+                    <text class="hub small" x="214" y="237" text-anchor="middle">PHP 8.3</text>
+                    <text class="hub" x="430" y="189" text-anchor="middle">db</text>
+                    <text class="hub small" x="430" y="206" text-anchor="middle">MySQL 8</text>
+                    <circle cx="150.4" cy="159.6" r="6" fill="url(#d-3)"/>
+                    <text class="code" x="140.4" y="144.6" text-anchor="middle">8080:80</text>
+                    <circle cx="441.1" cy="103.5" r="6" fill="url(#d-4)"/>
+                    <text class="code" x="449.1" y="88.5" text-anchor="middle">3307:3306</text>
+                    <circle cx="145.7" cy="280.3" r="6" fill="url(#d-5)"/>
+                    <text class="code" x="137.7" y="306.3" text-anchor="middle">./moodle</text>
+                    <circle cx="306.8" cy="309.1" r="6" fill="url(#d-6)"/>
+                    <text class="code" x="306.8" y="337.1" text-anchor="middle">./moodledata</text>
+                    <circle cx="505.8" cy="235.9" r="6" fill="url(#d-7)"/>
+                    <text class="code" x="517.8" y="261.9" text-anchor="middle">./db-data</text>
+                    <text class="note" x="325" y="188" text-anchor="middle">depends_on</text>
+                </svg>
+                    </div>
+                    <dl>
+                        <div><dt>Type</dt><dd>Local development setup</dd></div>
+                        <div><dt>Web</dt><dd>PHP 8.3, Apache</dd></div>
+                        <div><dt>Database</dt><dd>MySQL 8.0</dd></div>
+                        <div><dt>Files</dt><dd>Dockerfile, docker-compose.yml</dd></div>
+                        <div><dt>Code</dt><dd><a href="https://github.com/angad64553/aerobay-lms-docker" target="_blank" rel="noopener noreferrer">aerobay-lms-docker</a></dd></div>
+                    </dl>
+                </div>
+
+                <section class="part">
+                    <h2>Two containers</h2>
+                    <div class="part-body">
+                        <div class="table" tabindex="0" role="group" aria-label="The two containers, scrollable">
+                            <table>
+                                <thead><tr><td></td><th scope="col">web</th><th scope="col">db</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">Image</th><td>Built from <code>php:8.3-apache</code></td><td><code>mysql:8.0</code></td></tr>
+                                    <tr><th scope="row">Port</th><td><code>8080</code> to <code>80</code></td><td><code>3307</code> to <code>3306</code></td></tr>
+                                    <tr><th scope="row">Folders</th><td><code>./moodle</code>, <code>./moodledata</code></td><td><code>./db-data</code></td></tr>
+                                    <tr><th scope="row">Restart</th><td>Unless stopped</td><td>Unless stopped</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="part">
+                    <h2>Why the code is mounted</h2>
+                    <div class="part-body">
+                        <p>Moodle’s code stays in a folder on your machine and is mounted into the web container. Edit a file, refresh the page and the change is there, without rebuilding the image.</p>
+                        <p>Uploaded files and the database have their own folders on the host, so containers can be removed and rebuilt without losing them.</p>
+                    </div>
+                </section>
+
+                <section class="part">
+                    <h2>What the image adds to PHP</h2>
+                    <div class="part-body">
+                        <ul class="points">
+                            <li><strong>Database:</strong> <code>mysqli</code> and <code>pdo_mysql</code></li>
+                            <li><strong>Images:</strong> <code>gd</code> with FreeType and JPEG, <code>imagick</code> and <code>exif</code></li>
+                            <li><strong>Text and data:</strong> <code>intl</code>, <code>mbstring</code>, <code>xml</code>, <code>xsl</code>, <code>soap</code> and <code>zip</code></li>
+                            <li><strong>Speed:</strong> <code>opcache</code></li>
+                            <li><strong>Settings:</strong> <code>max_input_vars = 5000</code>, the minimum Moodle asks for, and Apache’s rewrite module</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="part">
+                    <h2>Run it</h2>
+                    <div class="part-body">
+                        <p>The repository holds the environment only, so you bring your own copy of Moodle. As it stands, it suits versions 4.4 and 4.5, which support both PHP 8.3 and MySQL 8.0.</p>
+                        <pre tabindex="0" aria-label="Shell commands"><code>git clone https://github.com/angad64553/aerobay-lms-docker.git
+cd aerobay-lms-docker
+<span class="dim"># put a Moodle codebase in ./moodle, then:</span>
+docker compose up --build</code></pre>
+                        <p>Moodle answers at <code>http://localhost:8080</code>. In its installer, the database host is <code>db</code>.</p>
+                        <p>The latest release, Moodle 5.3.2, needs MySQL 8.4 and serves its pages from a <code>public</code> folder. To run it, change the database image and Apache’s document root first.</p>
+                    </div>
+                </section>
+
+                <nav class="next" aria-label="More projects">
+                    <a class="next-link" href="portfolio.html"><small>Next project</small><strong>This portfolio <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#right"/></svg></strong></a>
+                    <a class="button" href="../#projects">All projects</a>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell">
+            <a class="footer-return" href="../"><i class="orb orb-sun" aria-hidden="true"></i><span>Return to the Sun<small>Back to the solar system</small></span></a>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="../#about">About</a><a href="../#experience">Experience</a><a href="../#skills">Skills</a><a href="../#projects">Projects</a><a href="../#education">Education</a><a href="../#credentials">Certifications</a><a href="../#github">GitHub</a><a href="../#contact">Contact</a><a href="../resume.html">Résumé</a>
+            </nav>
+            <nav class="footer-social" aria-label="Social profiles">
+                <a href="https://github.com/angad64553" target="_blank" rel="noopener noreferrer me" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg></a>
+                <a href="https://www.linkedin.com/in/angad-sharma-64553-" target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#linkedin"/></svg></a>
+                <a href="https://www.instagram.com/angad.sharma14/" target="_blank" rel="noopener noreferrer me" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#instagram"/></svg></a>
+                <a href="https://www.facebook.com/angad64553" target="_blank" rel="noopener noreferrer me" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#facebook"/></svg></a>
+                <a href="https://wa.me/917052478516" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#whatsapp"/></svg></a>
+                <a href="mailto:angad64553@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mail"/></svg></a>
+            </nav>
+            <p class="footer-note">© <span data-year>2026</span> Angad Sharma. Planet maps courtesy of NASA, JPL, USGS and partners. <a href="portfolio.html">How this site is built</a></p>
+        </div>
+    </footer>
+</body>
+</html>

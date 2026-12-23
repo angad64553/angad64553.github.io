@@ -2,30 +2,54 @@
 <html lang="en" data-theme="dark">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'self'">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#06080f">
+    <meta name="theme-color" content="#04060f">
+    <meta name="color-scheme" content="dark light">
     <title>Page not found | Angad Sharma</title>
     <!-- GitHub Pages serves this file at any missing path, so every URL here starts at the site root. -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/site.css?v=2">
-    <script>
-        try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
-    </script>
+    <link rel="preload" href="/assets/fonts/orrery-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/page.css">
+    <script src="/js/theme.js"></script>
+    <script type="module" src="/js/site.js"></script>
 </head>
-<body>
-    <div class="backdrop" aria-hidden="true"></div>
-    <main class="thanks">
-        <section class="thanks-card">
-            <p class="kicker">Error 404</p>
-            <h1>Page not found.</h1>
-            <p>That address doesn’t match a page on this site. These links will get you back on track.</p>
-            <nav class="thanks-actions" aria-label="Helpful links">
-                <a class="button button-primary" href="/">Go to homepage</a>
-                <a class="button button-ghost" href="/#projects">See projects</a>
-                <a class="button button-ghost" href="/resume.html">Read résumé</a>
+<body class="page-notice page-lost">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+        <a class="brand" href="/" aria-label="Angad Sharma, home">
+            <span class="brand-mark" aria-hidden="true">AS</span>
+            <span class="brand-name">Angad Sharma</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            <a href="/#about">About</a>
+            <a href="/#experience">Experience</a>
+            <a href="/#skills">Skills</a>
+            <a href="/#projects">Projects</a>
+            <a href="/#github">GitHub</a>
+            <a href="/#contact">Contact</a>
+            <a href="/resume.html">Résumé</a>
+        </nav>
+        <div class="site-tools">
+            <button class="tool" type="button" data-open-palette aria-label="Search and jump (Control or Command K)"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><kbd class="tool-key" aria-hidden="true">Ctrl K</kbd></button>
+            <button class="tool menu-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
+        </div>
+        <div class="progress" aria-hidden="true"><i></i></div>
+    </header>
+
+    <main id="main-content">
+        <div class="shell">
+            <h1>Page not found</h1>
+            <p>Error 404. You’ve drifted into the asteroid belt: this address doesn’t match any page here. These links lead back.</p>
+            <nav class="actions" aria-label="Helpful links">
+                <a class="button button-primary" href="/">Go to the homepage</a>
+                <a class="button" href="/#projects">See projects</a>
+                <a class="button" href="/resume.html">Read the résumé</a>
             </nav>
-        </section>
+        </div>
     </main>
 </body>
 </html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'self'">
+    <title>3D Solar System Portfolio in Three.js | Angad Sharma</title>
+    <meta name="description" content="How this portfolio works: a real-time 3D solar system in Three.js with custom shaders, plain HTML, CSS and JavaScript, a scripted assistant and no build step.">
+    <meta name="author" content="Angad Sharma">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#04060f">
+    <meta name="color-scheme" content="dark light">
+    <link rel="canonical" href="https://angad64553.github.io/projects/portfolio.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://angad64553.github.io/projects/portfolio.html">
+    <meta property="og:site_name" content="Angad Sharma on GitHub Pages">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:title" content="3D Solar System Portfolio in Three.js | Angad Sharma">
+    <meta property="og:description" content="How this portfolio works: a real-time 3D solar system in Three.js with custom shaders, plain HTML, CSS and JavaScript, a scripted assistant and no build step.">
+    <meta property="og:image" content="https://angad64553.github.io/assets/share/portfolio.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="3D solar system portfolio, a project by Angad Sharma, above the horizon of Mars">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="3D Solar System Portfolio in Three.js | Angad Sharma">
+    <meta name="twitter:description" content="How this portfolio works: a real-time 3D solar system in Three.js with custom shaders, plain HTML, CSS and JavaScript, a scripted assistant and no build step.">
+    <meta name="twitter:image" content="https://angad64553.github.io/assets/share/portfolio.jpg">
+    <meta name="twitter:image:alt" content="3D solar system portfolio, a project by Angad Sharma, above the horizon of Mars">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/orrery-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/page.css">
+    <script src="../js/theme.js"></script>
+    <script type="module" src="../js/site.js"></script>
+
+    <script type="application/ld+json">
+    [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Angad Sharma",
+                    "item": "https://angad64553.github.io/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Projects",
+                    "item": "https://angad64553.github.io/#projects"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "This portfolio",
+                    "item": "https://angad64553.github.io/projects/portfolio.html"
+                }
+            ]
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareSourceCode",
+            "@id": "https://angad64553.github.io/#project-portfolio",
+            "url": "https://angad64553.github.io/projects/portfolio.html",
+            "mainEntityOfPage": "https://angad64553.github.io/projects/portfolio.html",
+            "codeRepository": "https://github.com/angad64553/angad64553.github.io",
+            "name": "Angad Sharma Portfolio",
+            "description": "Interactive 3D solar system portfolio in plain HTML, CSS and JavaScript with Three.js, published with GitHub Pages.",
+            "programmingLanguage": [
+                "HTML",
+                "CSS",
+                "JavaScript"
+            ],
+            "author": {
+                "@type": "Person",
+                "@id": "https://angad64553.github.io/#person",
+                "name": "Angad Sharma",
+                "url": "https://angad64553.github.io/"
+            }
+        }
+    ]
+    </script>
+</head>
+<body class="page page-project">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+        <a class="brand" href="../" aria-label="Angad Sharma, home">
+            <span class="brand-mark" aria-hidden="true">AS</span>
+            <span class="brand-name">Angad Sharma</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            <a href="../#about">About</a>
+            <a href="../#experience">Experience</a>
+            <a href="../#skills">Skills</a>
+            <a href="../#projects" aria-current="true">Projects</a>
+            <a href="../#github">GitHub</a>
+            <a href="../#contact">Contact</a>
+            <a href="../resume.html">Résumé</a>
+        </nav>
+        <div class="site-tools">
+            <button class="tool" type="button" data-open-palette aria-label="Search and jump (Control or Command K)"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg><kbd class="tool-key" aria-hidden="true">Ctrl K</kbd></button>
+            <button class="tool" type="button" data-theme-toggle aria-label="Use light reading sections"><svg class="icon icon-day" aria-hidden="true"><use href="../assets/icons.svg#day"/></svg><svg class="icon icon-night" aria-hidden="true"><use href="../assets/icons.svg#night"/></svg></button>
+            <button class="tool menu-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
+        </div>
+        <div class="progress" aria-hidden="true"><i></i></div>
+    </header>
+
+    <main id="main-content">
+        <div class="sky-top">
+            <div class="shell">
+                <nav class="crumbs" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../">Home</a></li>
+                        <li><a href="../#projects">Projects</a></li>
+                        <li><span aria-current="page">This portfolio</span></li>
+                    </ol>
+                </nav>
+                <h1>A solar system you can read</h1>
+                <p class="lead">This portfolio is a real-time 3D scene in plain HTML, CSS and JavaScript. It has no framework and no build step, and every word can be read without the 3D.</p>
+                <div class="actions">
+                    <a class="button button-primary" href="https://github.com/angad64553/angad64553.github.io" target="_blank" rel="noopener noreferrer">Code on GitHub <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"/></svg></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="sheet sheet-last">
+            <div class="shell">
+                <div class="plate">
+                    <div class="project-figure project-shot">
+                        <img src="../assets/projects/portfolio.webp" alt="The opening view of this site: a 3D solar system with the name Angad Sharma beside the Sun" width="1280" height="800" decoding="async">
+                    </div>
+                    <dl>
+                        <div><dt>Type</dt><dd>Personal site</dd></div>
+                        <div><dt>3D</dt><dd>Three.js, custom GLSL shaders</dd></div>
+                        <div><dt>Interface</dt><dd>HTML, CSS, JavaScript modules</dd></div>
+                        <div><dt>Hosting</dt><dd>GitHub Pages</dd></div>
+                        <div><dt>Code</dt><dd><a href="https://github.com/angad64553/angad64553.github.io" target="_blank" rel="noopener noreferrer">angad64553.github.io</a></dd></div>
+                    </dl>
+                </div>
+
+                <div class="views">
+                    <figure>
+                        <img src="../assets/stills/earth.webp" alt="Earth close up, half in daylight, with city lights on the night side" width="1600" height="1000" loading="lazy" decoding="async">
+                        <figcaption>Earth, from NASA’s Blue Marble maps</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="../assets/stills/belt.webp" alt="Asteroids of many sizes drifting past in sunlight" width="1600" height="1000" loading="lazy" decoding="async">
+                        <figcaption>The asteroid belt, up to 4,200 rocks</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="../assets/stills/jupiter.webp" alt="Jupiter close up, with its bands and moons" width="1600" height="1000" loading="lazy" decoding="async">
+                        <figcaption>Jupiter, from Cassini images</figcaption>
+                    </figure>
+                </div>
+
+                <section class="part">
+                    <h2>The scene</h2>
+                    <div class="part-body">
+                        <ul class="points">
+                            <li><strong>The Sun</strong> is the only light. Its moving surface, corona and flares are calculated in shaders on the graphics chip.</li>
+                            <li><strong>The planets</strong> use maps from NASA missions, with their own relief, clouds, city lights and air.</li>
+                            <li><strong>The orbits</strong> keep the real order, direction and tilt. Distances and sizes are compressed so that everything fits in one view.</li>
+                            <li><strong>Jupiter’s four large moons</strong> stand for four ways to get in touch.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="part">
+                    <h2>The camera follows the words</h2>
+                    <div class="part-body">
+                        <p>The page measures its own text, then the camera frames each planet in the space that is left. The same scene works on a phone held upright and on a wide monitor.</p>
+                    </div>
+                </section>
+
+                <section class="part">
+                    <h2>Kept light</h2>
+                    <div class="part-body">
+                        <ul class="points">
+                            <li>The text comes first. The 3D code loads after it and is about 180 KB compressed.</li>
+                            <li>Planet maps come in three sizes, chosen for the device.</li>
+                            <li>If frames slow down, the scene lowers its own resolution.</li>
+                            <li>Drawing stops when the scene is covered or the tab is hidden.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="part">
+                    <h2>Open to everyone</h2>
+                    <div class="part-body">
+                        <p>Planets are ordinary links, so they work with a keyboard and a screen reader. Visitors who ask for less motion get still frames. Without WebGL, the site shows pictures of the same scene, and all the text stays.</p>
+                    </div>
+                </section>
+
+                <section class="part">
+                    <h2>A scripted assistant</h2>
+                    <div class="part-body">
+                        <p>The assistant in the corner is not an AI model. It compares a question with prepared answers in one JSON file and says so when it has no answer. It runs in the browser, and nothing you type is sent or saved.</p>
+                    </div>
+                </section>
+
+                <section class="part">
+                    <h2>Live GitHub data</h2>
+                    <div class="part-body">
+                        <p>Repositories and commits come from GitHub’s public API. The contribution calendar comes from a public service that reads the same profile. If either is unavailable, the page says so and shows no numbers in its place.</p>
+                    </div>
+                </section>
+
+                <section class="part" id="credits">
+                    <h2>Credits</h2>
+                    <div class="part-body">
+                        <div class="table" tabindex="0" role="group" aria-label="Credits, scrollable">
+                            <table>
+                                <thead><tr><th scope="col">What</th><th scope="col">Source</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">Mercury</th><td>MESSENGER, NASA/JHUAPL/Carnegie Institution of Washington</td></tr>
+                                    <tr><th scope="row">Venus</th><td>Cloud map drawn for this site</td></tr>
+                                    <tr><th scope="row">Earth</th><td>Blue Marble and Black Marble, NASA Earth Observatory</td></tr>
+                                    <tr><th scope="row">Moon</th><td>Lunar Reconnaissance Orbiter, NASA’s Scientific Visualization Studio</td></tr>
+                                    <tr><th scope="row">Mars</th><td>Viking, NASA/JPL/USGS</td></tr>
+                                    <tr><th scope="row">Jupiter</th><td>Cassini, NASA/JPL/Space Science Institute</td></tr>
+                                    <tr><th scope="row">Jupiter’s moons</th><td>NASA 3D Resources</td></tr>
+                                    <tr><th scope="row">3D library</th><td>Three.js, MIT License</td></tr>
+                                    <tr><th scope="row">Typefaces</th><td>Orrery Sans, a renamed subset of GitHub’s Mona Sans, and IBM Plex Mono, both under the SIL Open Font License</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <nav class="next" aria-label="More projects">
+                    <a class="next-link" href="moodle-lms.html"><small>Next project</small><strong>Moodle LMS Customization Platform <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#right"/></svg></strong></a>
+                    <a class="button" href="../#projects">All projects</a>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell">
+            <a class="footer-return" href="../"><i class="orb orb-sun" aria-hidden="true"></i><span>Return to the Sun<small>Back to the solar system</small></span></a>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="../#about">About</a><a href="../#experience">Experience</a><a href="../#skills">Skills</a><a href="../#projects">Projects</a><a href="../#education">Education</a><a href="../#credentials">Certifications</a><a href="../#github">GitHub</a><a href="../#contact">Contact</a><a href="../resume.html">Résumé</a>
+            </nav>
+            <nav class="footer-social" aria-label="Social profiles">
+                <a href="https://github.com/angad64553" target="_blank" rel="noopener noreferrer me" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg></a>
+                <a href="https://www.linkedin.com/in/angad-sharma-64553-" target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#linkedin"/></svg></a>
+                <a href="https://www.instagram.com/angad.sharma14/" target="_blank" rel="noopener noreferrer me" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#instagram"/></svg></a>
+                <a href="https://www.facebook.com/angad64553" target="_blank" rel="noopener noreferrer me" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#facebook"/></svg></a>
+                <a href="https://wa.me/917052478516" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#whatsapp"/></svg></a>
+                <a href="mailto:angad64553@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mail"/></svg></a>
+            </nav>
+            <p class="footer-note">© <span data-year>2026</span> Angad Sharma. Planet maps courtesy of NASA, JPL, USGS and partners. <a href="portfolio.html">How this site is built</a></p>
+        </div>
+    </footer>
+</body>
+</html>

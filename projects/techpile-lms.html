@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'self'">
+    <title>ASP.NET MVC LMS with C# and SQL Server | Angad Sharma</title>
+    <meta name="description" content="An academic portal Angad Sharma built during a Techpile internship: student and admin areas in C#, ASP.NET MVC 5 and SQL Server, with lectures and assignments.">
+    <meta name="author" content="Angad Sharma">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#04060f">
+    <meta name="color-scheme" content="dark light">
+    <link rel="canonical" href="https://angad64553.github.io/projects/techpile-lms.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://angad64553.github.io/projects/techpile-lms.html">
+    <meta property="og:site_name" content="Angad Sharma on GitHub Pages">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:title" content="ASP.NET MVC LMS with C# and SQL Server | Angad Sharma">
+    <meta property="og:description" content="An academic portal Angad Sharma built during a Techpile internship: student and admin areas in C#, ASP.NET MVC 5 and SQL Server, with lectures and assignments.">
+    <meta property="og:image" content="https://angad64553.github.io/assets/share/techpile-lms.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Learning Management System, a project by Angad Sharma, above the horizon of Mars">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ASP.NET MVC LMS with C# and SQL Server | Angad Sharma">
+    <meta name="twitter:description" content="An academic portal Angad Sharma built during a Techpile internship: student and admin areas in C#, ASP.NET MVC 5 and SQL Server, with lectures and assignments.">
+    <meta name="twitter:image" content="https://angad64553.github.io/assets/share/techpile-lms.jpg">
+    <meta name="twitter:image:alt" content="Learning Management System, a project by Angad Sharma, above the horizon of Mars">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/orrery-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/page.css">
+    <script src="../js/theme.js"></script>
+    <script type="module" src="../js/site.js"></script>
+
+    <script type="application/ld+json">
+    [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Angad Sharma",
+                    "item": "https://angad64553.github.io/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Projects",
+                    "item": "https://angad64553.github.io/#projects"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Techpile LMS",
+                    "item": "https://angad64553.github.io/projects/techpile-lms.html"
+                }
+            ]
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareSourceCode",
+            "@id": "https://angad64553.github.io/#project-dotnet",
+            "url": "https://angad64553.github.io/projects/techpile-lms.html",
+            "mainEntityOfPage": "https://angad64553.github.io/projects/techpile-lms.html",
+            "codeRepository": "https://github.com/angad64553/LMS-by-Techpile",
+            "name": "Learning Management System",
+            "description": "ASP.NET MVC 5 academic portal with C# controllers and a Microsoft SQL Server database.",
+            "programmingLanguage": [
+                "C#",
+                "JavaScript"
+            ],
+            "author": {
+                "@type": "Person",
+                "@id": "https://angad64553.github.io/#person",
+                "name": "Angad Sharma",
+                "url": "https://angad64553.github.io/"
+            }
+        }
+    ]
+    </script>
+</head>
+<body class="page page-project">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+        <a class="brand" href="../" aria-label="Angad Sharma, home">
+            <span class="brand-mark" aria-hidden="true">AS</span>
+            <span class="brand-name">Angad Sharma</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            <a href="../#about">About</a>
+            <a href="../#experience">Experience</a>
+            <a href="../#skills">Skills</a>
+            <a href="../#projects" aria-current="true">Projects</a>
+            <a href="../#github">GitHub</a>
+            <a href="../#contact">Contact</a>
+            <a href="../resume.html">Résumé</a>
+        </nav>
+        <div class="site-tools">
+            <button class="tool" type="button" data-open-palette aria-label="Search and jump (Control or Command K)"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg><kbd class="tool-key" aria-hidden="true">Ctrl K</kbd></button>
+            <button class="tool" type="button" data-theme-toggle aria-label="Use light reading sections"><svg class="icon icon-day" aria-hidden="true"><use href="../assets/icons.svg#day"/></svg><svg class="icon icon-night" aria-hidden="true"><use href="../assets/icons.svg#night"/></svg></button>
+            <button class="tool menu-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
+        </div>
+        <div class="progress" aria-hidden="true"><i></i></div>
+    </header>
+
+    <main id="main-content">
+        <div class="sky-top">
+            <div class="shell">
+                <nav class="crumbs" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../">Home</a></li>
+                        <li><a href="../#projects">Projects</a></li>
+                        <li><span aria-current="page">Techpile LMS</span></li>
+                    </ol>
+                </nav>
+                <h1>Learning Management System</h1>
+                <p class="lead">An academic portal from my internship at Techpile in Lucknow. Administrators run batches and course material. Students watch lectures, read notes and hand in assignments.</p>
+                <div class="actions">
+                    <a class="button button-primary" href="https://github.com/angad64553/LMS-by-Techpile" target="_blank" rel="noopener noreferrer">Code on GitHub <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"/></svg></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="sheet sheet-last">
+            <div class="shell">
+                <div class="plate">
+                    <div class="project-figure">
+                        <svg class="system" viewBox="0 0 640 420" role="img" aria-label="Diagram: a SQL Server database at the center, three controllers named Home, Admin and Student around it, and eight areas of data on the outer orbit: categories, batches, videos, notes, assignments, submissions, students and contact.">
+                    <defs><radialGradient id="t-1"><stop offset="0.37" stop-color="#ff8a2b" stop-opacity=".5"/><stop offset=".62" stop-color="#ff8a2b" stop-opacity=".12"/><stop offset="1" stop-color="#ff8a2b" stop-opacity="0"/></radialGradient><radialGradient id="t-1c"><stop offset="0" stop-color="#fff0d2"/><stop offset=".62" stop-color="#ffbd6e"/><stop offset="1" stop-color="#ff8a2b"/></radialGradient><radialGradient id="t-2" cx="0.84" cy="0.62" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#c9d8ff"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="t-3" cx="0.16" cy="0.61" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#c9d8ff"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="t-4" cx="0.70" cy="0.20" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#c9d8ff"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="t-5" cx="0.86" cy="0.47" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#a9bdf5"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="t-6" cx="0.81" cy="0.68" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#a9bdf5"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="t-7" cx="0.43" cy="0.85" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#a9bdf5"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="t-8" cx="0.19" cy="0.68" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#a9bdf5"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="t-9" cx="0.14" cy="0.54" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#a9bdf5"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="t-10" cx="0.16" cy="0.37" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#a9bdf5"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="t-11" cx="0.52" cy="0.14" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#a9bdf5"/><stop offset="1" stop-color="#1c2650"/></radialGradient><radialGradient id="t-12" cx="0.81" cy="0.31" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#a9bdf5"/><stop offset="1" stop-color="#1c2650"/></radialGradient></defs>
+                    <g class="ring">
+                    <ellipse cx="320" cy="206" rx="118" ry="50" transform="rotate(-9 320 206)"/>
+                    <ellipse cx="320" cy="206" rx="232" ry="114" transform="rotate(-9 320 206)"/>
+                    </g>
+                    <circle cx="320" cy="206" r="104" fill="url(#t-1)"/><circle cx="320" cy="206" r="42" fill="url(#t-1c)"/>
+                    <text class="hub" x="320" y="207" text-anchor="middle">SQL</text>
+                    <text class="hub small" x="320" y="224" text-anchor="middle">Server</text>
+                    <circle cx="242.1" cy="178.4" r="9" fill="url(#t-2)"/>
+                    <text class="name" x="240.1" y="161.4" text-anchor="middle">Home</text>
+                    <circle cx="426.8" cy="171.8" r="9" fill="url(#t-3)"/>
+                    <text class="name" x="443.8" y="175.8">Admin</text>
+                    <circle cx="283.6" cy="258.7" r="9" fill="url(#t-4)"/>
+                    <text class="name" x="281.6" y="285.7" text-anchor="middle">Student</text>
+                    <circle cx="91.2" cy="222.2" r="5" fill="url(#t-5)"/>
+                    <text class="note" x="91.2" y="207.2" text-anchor="middle">categories</text>
+                    <circle cx="183.4" cy="129.7" r="5" fill="url(#t-6)"/>
+                    <text class="note" x="175.4" y="114.7" text-anchor="middle">batches</text>
+                    <circle cx="342.2" cy="88.8" r="5" fill="url(#t-7)"/>
+                    <text class="note" x="342.2" y="73.8" text-anchor="middle">videos</text>
+                    <circle cx="489.6" cy="108.1" r="5" fill="url(#t-8)"/>
+                    <text class="note" x="503.6" y="98.1">notes</text>
+                    <circle cx="549.8" cy="181.7" r="5" fill="url(#t-9)"/>
+                    <text class="note" x="549.8" y="207.7" text-anchor="middle">assignments</text>
+                    <circle cx="481" cy="268.9" r="5" fill="url(#t-10)"/>
+                    <text class="note" x="489" y="294.9" text-anchor="middle">submissions</text>
+                    <circle cx="313.8" cy="321.8" r="5" fill="url(#t-11)"/>
+                    <text class="note" x="313.8" y="348.8" text-anchor="middle">students</text>
+                    <circle cx="155.9" cy="306.2" r="5" fill="url(#t-12)"/>
+                    <text class="note" x="145.9" y="332.2" text-anchor="middle">contact</text>
+                </svg>
+                    </div>
+                    <dl>
+                        <div><dt>Type</dt><dd>Internship project, 2024</dd></div>
+                        <div><dt>Framework</dt><dd>ASP.NET MVC 5, .NET Framework 4.7.2</dd></div>
+                        <div><dt>Data</dt><dd>SQL Server through ADO.NET</dd></div>
+                        <div><dt>Interface</dt><dd>Razor, Bootstrap 5, jQuery</dd></div>
+                        <div><dt>Code</dt><dd><a href="https://github.com/angad64553/LMS-by-Techpile" target="_blank" rel="noopener noreferrer">LMS-by-Techpile</a></dd></div>
+                    </dl>
+                </div>
+
+                <section class="part">
+                    <h2>For students</h2>
+                    <div class="part-body">
+                        <ul class="points">
+                            <li>Register with a profile picture, course, year and batch. An administrator activates the account before the first sign-in.</li>
+                            <li>Watch video lectures by category, chosen for their own batch.</li>
+                            <li>Read the notes shared with their batch.</li>
+                            <li>Download assignments and upload the finished work.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="part">
+                    <h2>For administrators</h2>
+                    <div class="part-body">
+                        <ul class="points">
+                            <li>Create batches, and video categories with thumbnails.</li>
+                            <li>Publish video lectures, notes, and assignments with a last date.</li>
+                            <li>Activate or deactivate student accounts.</li>
+                            <li>Open the answer files that students have submitted.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="part">
+                    <h2>Three controllers, one database</h2>
+                    <div class="part-body">
+                        <p><code>HomeController</code> serves the public pages, registration and sign-in. <code>StudentController</code> and <code>AdminController</code> each own one area, read and write SQL Server through ADO.NET, and return Razor views.</p>
+                        <div class="table" tabindex="0" role="group" aria-label="Database tables, scrollable">
+                            <table>
+                                <thead><tr><th scope="col">Table</th><th scope="col">What it holds</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row"><code>tbl_student</code></th><td>Accounts, with course, year, batch and activation status</td></tr>
+                                    <tr><th scope="row"><code>tbl_batch</code></th><td>Batches, which decide what each student sees</td></tr>
+                                    <tr><th scope="row"><code>tbl_category</code></th><td>Video categories and their thumbnails</td></tr>
+                                    <tr><th scope="row"><code>tbl_video</code></th><td>Lecture links, by batch and category</td></tr>
+                                    <tr><th scope="row"><code>tbl_notes</code></th><td>Note files, by batch</td></tr>
+                                    <tr><th scope="row"><code>tbl_assignment</code></th><td>Assignment files and last dates</td></tr>
+                                    <tr><th scope="row"><code>tbl_submittedtask</code></th><td>Submitted answer files</td></tr>
+                                    <tr><th scope="row"><code>tbl_contact</code></th><td>Messages from the contact form</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <nav class="next" aria-label="More projects">
+                    <a class="next-link" href="moodle-docker.html"><small>Next project</small><strong>Moodle Docker Environment <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#right"/></svg></strong></a>
+                    <a class="button" href="../#projects">All projects</a>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell">
+            <a class="footer-return" href="../"><i class="orb orb-sun" aria-hidden="true"></i><span>Return to the Sun<small>Back to the solar system</small></span></a>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="../#about">About</a><a href="../#experience">Experience</a><a href="../#skills">Skills</a><a href="../#projects">Projects</a><a href="../#education">Education</a><a href="../#credentials">Certifications</a><a href="../#github">GitHub</a><a href="../#contact">Contact</a><a href="../resume.html">Résumé</a>
+            </nav>
+            <nav class="footer-social" aria-label="Social profiles">
+                <a href="https://github.com/angad64553" target="_blank" rel="noopener noreferrer me" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg></a>
+                <a href="https://www.linkedin.com/in/angad-sharma-64553-" target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#linkedin"/></svg></a>
+                <a href="https://www.instagram.com/angad.sharma14/" target="_blank" rel="noopener noreferrer me" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#instagram"/></svg></a>
+                <a href="https://www.facebook.com/angad64553" target="_blank" rel="noopener noreferrer me" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#facebook"/></svg></a>
+                <a href="https://wa.me/917052478516" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#whatsapp"/></svg></a>
+                <a href="mailto:angad64553@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mail"/></svg></a>
+            </nav>
+            <p class="footer-note">© <span data-year>2026</span> Angad Sharma. Planet maps courtesy of NASA, JPL, USGS and partners. <a href="portfolio.html">How this site is built</a></p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,440 @@
+{
+  "about": "Everything the portfolio assistant can say. To teach it a new question, add an entry: write a few ways to ask it under 'ask', then the answer. 'facts' are phrases that must appear on the page named in 'source'; tests/verify_assistant.mjs checks them, so answers cannot drift away from the site.",
+  "name": "Angad’s Portfolio Assistant",
+  "status": "Ready, runs in your browser",
+  "welcome": "Hi! I’m Angad’s portfolio assistant. Ask me about his experience, skills, projects, education or how to get in touch.",
+  "note": "Scripted answers from this portfolio, not an AI model. Nothing you type is sent or saved.",
+  "unknown": "I don’t have verified information about that yet. You can explore the portfolio or contact Angad directly.",
+  "closest": "This is the closest answer I have:",
+  "starters": ["who", "aerobay-role", "projects", "skills", "contact"],
+
+  "synonyms": {
+    "resume": ["cv", "curriculum vitae", "biodata", "bio data"],
+    "contact": ["get in touch", "in touch", "reach out", "reach him", "reach angad", "reach", "email address", "email id", "email", "e-mail", "mail", "gmail", "phone number", "mobile number", "phone", "mobile", "telephone", "whatsapp", "call him", "message him", "talk to him", "speak to him", "connect with"],
+    "hire": ["hiring", "recruit", "recruiter", "job offer", "available for work", "open to work", "open for work", "looking for work", "looking for a job", "freelance", "availability", "available", "notice period"],
+    "education": ["college", "university", "degree", "graduate", "graduated", "graduation", "qualification", "qualifications", "academic", "studied", "study", "educational", "school", "institute", "b.tech", "btech", "b tech", "bachelor", "bachelors"],
+    "certification": ["certificate", "certificates", "certifications", "certified", "credential", "credentials"],
+    "skills": ["skill", "skillset", "skill set", "technologies", "technology", "tech stack", "techstack", "tech", "stack", "tools", "expertise", "abilities", "strengths", "programming languages", "languages", "frameworks"],
+    "project": ["projects", "portfolio projects", "work samples", "apps", "applications", "products", "developed", "side projects", "case study", "case studies"],
+    "experience": ["work history", "career history", "career path", "career", "employment", "professional background", "work experience", "job history", "background", "roles", "jobs", "professional"],
+    "company": ["employer", "organisation", "organization", "firm", "workplace"],
+    "current": ["currently", "presently", "now", "nowadays", "these days", "today", "at present", "right now", "at the moment"],
+    "internship": ["internships", "intern", "interned", "interning", "trainee"],
+    "lms": ["learning management system", "learning management systems", "learning platform", "learning platforms", "e-learning", "elearning"],
+    "location": ["located", "live", "lives", "living", "based", "city", "country", "hometown"],
+    "job": ["responsibilities", "responsibility", "duties", "role", "position", "designation", "job title", "title"],
+    "code": ["source code", "repo", "repos", "repository", "repositories", "source"],
+    "aerobay": ["aero bay", "aviotron", "aviotron aerospace"],
+    "techpile": ["tech pile", "techpile technology"],
+    "assistant": ["chatbot", "bot", "chat bot"],
+    "ai": ["chatgpt", "gpt", "gemini", "claude", "openai", "llm", "language model", "artificial intelligence", "machine learning model"],
+    "hello": ["hi", "hey", "hii", "hiya", "greetings", "namaste", "good morning", "good evening", "good afternoon"],
+    "thanks": ["thank you", "thank", "thx", "ty", "cheers", "appreciate it"],
+    "bye": ["goodbye", "good bye", "see you", "see ya", "farewell"],
+    "social": ["social media", "socials", "social profiles", "profiles", "instagram", "facebook"],
+    "3d": ["three dimensional", "three d", "solar system", "webgl"]
+  },
+
+  "entries": [
+    {
+      "id": "who",
+      "ask": ["Who is Angad Sharma?", "Tell me about Angad", "Introduce Angad", "Give me an introduction to Angad", "Who is he", "About him", "Give me a summary of his profile", "What does Angad do?", "Tell me about yourself Angad"],
+      "answer": ["Angad Sharma is a Software Development Engineer (SDE) and LMS Associate at AeroBay (Aviotron Aerospace) in Noida, India.", "He builds and maintains Moodle-based learning platforms: dashboards, attendance, enrollment, reporting, and the PHP and MySQL systems behind them."],
+      "links": [["About Angad", "#about"], ["Résumé", "resume.html"]],
+      "next": ["experience", "projects", "skills"],
+      "source": "index.html",
+      "facts": ["Software Development Engineer (SDE) and LMS Associate at", "AeroBay (Aviotron Aerospace)", "dashboards, attendance, enrollment, reporting"]
+    },
+    {
+      "id": "experience",
+      "ask": ["Tell me about his professional experience", "What is his experience?", "Summarize his work history", "What roles has he had?", "Where has he worked?", "Which companies has he worked for?", "What is his professional background?"],
+      "answer": ["Angad has held three roles, most recent first:"],
+      "list": ["SDE & LMS Associate at AeroBay, Noida: June 2026 to present", "PHP & Moodle Developer Intern at AeroBay, Noida: April to June 2026", "Full Stack Development Intern at Techpile, Lucknow: August to October 2024"],
+      "links": [["Experience", "#experience"], ["Résumé", "resume.html"]],
+      "next": ["aerobay-role", "techpile-internship", "aerobay-internship"],
+      "source": "index.html",
+      "facts": ["Jun 2026 to present", "Apr to Jun 2026", "Aug to Oct 2024", "SDE & LMS Associate", "PHP & Moodle Developer Intern", "Full Stack Development Intern"]
+    },
+    {
+      "id": "years",
+      "ask": ["How many years of experience does he have?", "How long has he been working?", "Total years of experience", "Is he a fresher?", "How experienced is he?"],
+      "answer": ["I can give you the dates rather than a total. He interned at Techpile from August to October 2024, then joined AeroBay in April 2026 as an intern. He has been SDE and LMS Associate there since June 2026."],
+      "links": [["Experience", "#experience"]],
+      "next": ["aerobay-role", "education", "resume"],
+      "source": "index.html",
+      "facts": ["Aug to Oct 2024", "Apr to Jun 2026", "Jun 2026 to present"]
+    },
+    {
+      "id": "current",
+      "ask": ["Where is he currently working?", "What is his current job?", "What is his current role?", "Who is his employer now?", "Which company does he work for?", "Where does he work?", "Where does Angad work right now?", "What is his job title?", "When did he join AeroBay?"],
+      "answer": ["Angad works at AeroBay (Aviotron Aerospace Pvt Ltd) in Noida, India, as SDE and LMS Associate. He has held that role since June 2026, after an internship there."],
+      "links": [["Experience", "#experience"]],
+      "next": ["aerobay-role", "moodle-experience", "location"],
+      "source": "index.html",
+      "facts": ["AeroBay, Aviotron Aerospace Pvt Ltd", "Jun 2026 to present", "Noida, India"]
+    },
+    {
+      "id": "aerobay-role",
+      "ask": ["What does he do at AeroBay?", "What is his job at AeroBay?", "What are his responsibilities at AeroBay?", "Tell me about his work at AeroBay", "What has he built at AeroBay?", "AeroBay experience", "What is AeroBay?", "Where is AeroBay located?", "What are his responsibilities?"],
+      "answer": ["At AeroBay, Angad is SDE and LMS Associate. His work covers:"],
+      "list": ["Custom Moodle experiences for different user roles and workflows", "Dashboards, attendance, reports, user management and enrollment automation", "PHP, MySQL and JavaScript, from interface to production checks"],
+      "after": ["AeroBay’s production platform is confidential, so only public demo code is linked on this site."],
+      "links": [["Experience", "#experience"], ["Public demo project", "projects/moodle-lms.html"]],
+      "next": ["aerobay-lms", "moodle-experience", "aerobay-internship"],
+      "facets": {
+        "when": { "answer": ["He has been SDE and LMS Associate at AeroBay since June 2026. Before that he was an intern there, from April to June 2026."] },
+        "where": { "answer": ["AeroBay is in Noida, India."] },
+        "stack": { "answer": ["For this role he lists Moodle, PHP, MySQL, JavaScript and Git."] }
+      },
+      "source": "index.html",
+      "facts": ["custom Moodle experiences for multiple user roles and operational workflows", "dashboards, attendance systems, reports, user-management tools and enrollment automation", "production platform is confidential", "Moodle, PHP, MySQL, JavaScript, Git"]
+    },
+    {
+      "id": "aerobay-internship",
+      "ask": ["Tell me about his AeroBay internship", "What did he do as a PHP and Moodle developer intern?", "What did he do as an intern at AeroBay?", "His first job at AeroBay"],
+      "answer": ["From April to June 2026, Angad was a PHP & Moodle Developer Intern at AeroBay. He delivered plugin enhancements, bug fixes and new Moodle features alongside senior developers, and worked on MySQL schema and query optimization."],
+      "links": [["Experience", "#experience"]],
+      "next": ["aerobay-role", "techpile-internship", "moodle-experience"],
+      "facets": {
+        "when": { "answer": ["That internship ran from April to June 2026."] },
+        "where": { "answer": ["It was at AeroBay in Noida, India."] },
+        "stack": { "answer": ["He lists PHP, Moodle, MySQL and JavaScript for that internship."] }
+      },
+      "source": "index.html",
+      "facts": ["plugin enhancements, bug fixes and new Moodle features alongside senior developers", "MySQL schema and query optimization", "Apr to Jun 2026"]
+    },
+    {
+      "id": "techpile-internship",
+      "ask": ["Tell me about his Techpile internship", "What did he do at Techpile?", "What is Techpile?", "Tell me about his full stack internship", "What did he do as a full stack development intern?", "Techpile experience"],
+      "answer": ["From August to October 2024, Angad was a Full Stack Development Intern at Techpile Technology in Lucknow. He built LMS and portfolio products with .NET MVC, C#, SQL Server, JavaScript and jQuery."],
+      "links": [["Experience", "#experience"], ["The LMS he built there", "projects/techpile-lms.html"]],
+      "next": ["project-techpile", "aerobay-role", "education"],
+      "facets": {
+        "when": { "answer": ["The Techpile internship ran from August to October 2024."] },
+        "where": { "answer": ["Techpile Technology is in Lucknow, India."] },
+        "stack": { "answer": ["He used .NET MVC, C#, SQL Server, JavaScript and jQuery there."] }
+      },
+      "source": "index.html",
+      "facts": ["Techpile Technology Pvt Ltd", "Built LMS and portfolio products", ".NET MVC, C#, SQL Server, JavaScript and jQuery", "Aug to Oct 2024", "Lucknow, India"]
+    },
+    {
+      "id": "internships",
+      "ask": ["What internships has he done?", "Has he done any internships?", "Tell me about his internships", "Internship experience"],
+      "answer": ["He has done two developer internships:"],
+      "list": ["Full Stack Development Intern at Techpile, Lucknow: August to October 2024", "PHP & Moodle Developer Intern at AeroBay, Noida: April to June 2026"],
+      "links": [["Experience", "#experience"]],
+      "next": ["techpile-internship", "aerobay-internship", "current"],
+      "source": "index.html",
+      "facts": ["Two developer internships", "Aug to Oct 2024", "Apr to Jun 2026"]
+    },
+    {
+      "id": "skills",
+      "ask": ["What technologies does he work with?", "What are his skills?", "Explain his technical skills", "What is his tech stack?", "Which programming languages does he know?", "What tools does he use?", "What is he good at?", "What are his strengths?"],
+      "answer": ["His core stack is Moodle, PHP and MySQL. The full picture:"],
+      "list": ["Backend and Moodle: PHP 8+, Moodle APIs, RESTful APIs, C#, .NET MVC, Java", "Data: MySQL, SQL Server, SQL reporting, schema design, query tuning", "Frontend: HTML5, CSS3, JavaScript, jQuery, Bootstrap", "Delivery and cloud: Git, GitHub Actions, Docker, Linux, AWS EC2, Cloudflare, SSL", "Tooling: VS Code, GitHub CLI, Browser DevTools, Postman, Zsh"],
+      "links": [["Skills", "#skills"]],
+      "next": ["moodle-experience", "skills-backend", "projects"],
+      "source": "index.html",
+      "facts": ["PHP 8+", "Moodle APIs", "RESTful APIs", "SQL reporting", "GitHub Actions", "Linux (Ubuntu)", "AWS EC2", "Cloudflare / DNS", "Browser DevTools"]
+    },
+    {
+      "id": "skills-backend",
+      "ask": ["What are his backend skills?", "Is he a backend developer?", "Server side skills", "Backend development"],
+      "answer": ["On the backend he works with PHP 8+, Moodle APIs, RESTful APIs, C#, .NET MVC and Java. That covers business logic, custom Moodle plugins and role permissions."],
+      "links": [["Skills", "#skills"]],
+      "next": ["skills-data", "moodle-experience", "projects"],
+      "source": "index.html",
+      "facts": ["Business logic, custom Moodle plugins, role permissions", "PHP 8+", "Java"]
+    },
+    {
+      "id": "skills-data",
+      "ask": ["What are his database skills?", "Which databases does he know?", "Does he work with databases?", "Does he know SQL?", "Can he write SQL queries?", "Database experience", "Query optimization experience"],
+      "answer": ["He works with MySQL and SQL Server, including schema design, query tuning and SQL reporting. MySQL is part of his AeroBay work, and SQL Server runs the LMS from his Techpile internship."],
+      "links": [["Skills", "#skills"], ["The SQL Server project", "projects/techpile-lms.html"]],
+      "next": ["skills-backend", "project-techpile", "aerobay-internship"],
+      "source": "index.html",
+      "facts": ["Schema modeling, indexing and query tuning", "MySQL", "SQL Server", "SQL reporting"]
+    },
+    {
+      "id": "skills-frontend",
+      "ask": ["What are his frontend skills?", "Is he a frontend developer?", "Front end development", "Does he do UI work?", "User interface skills"],
+      "answer": ["For the frontend he lists HTML5, CSS3, JavaScript (ES6+), jQuery and Bootstrap, with a focus on accessible, responsive interfaces. This site is an example: it is hand-written HTML, CSS and JavaScript."],
+      "links": [["Skills", "#skills"], ["How this site is built", "projects/portfolio.html"]],
+      "next": ["project-portfolio", "skills-backend", "projects"],
+      "source": "index.html",
+      "facts": ["Accessible, responsive interfaces", "JavaScript (ES6+)", "Bootstrap"]
+    },
+    {
+      "id": "skills-cloud",
+      "ask": ["Does he know DevOps?", "What are his cloud skills?", "Deployment experience", "Does he know cloud and servers?", "CI/CD experience", "Hosting experience"],
+      "answer": ["For delivery he lists Git and GitHub, GitHub Actions, Docker, Linux (Ubuntu), AWS EC2, Cloudflare and DNS, and SSL. That includes containers and automated deploys over SSH."],
+      "links": [["Skills", "#skills"], ["Docker project", "projects/moodle-docker.html"]],
+      "next": ["project-docker", "skills-backend", "github"],
+      "source": "index.html",
+      "facts": ["Version control, containers, automated deploys over SSH", "Linux (Ubuntu)", "AWS EC2", "Cloudflare / DNS", "SSL"]
+    },
+    {
+      "id": "moodle-experience",
+      "ask": ["Tell me about his Moodle LMS experience", "What is his Moodle experience?", "Does he know Moodle?", "What has he done with Moodle?", "LMS experience", "Moodle plugin development", "Is he a Moodle developer?"],
+      "answer": ["Moodle is the center of his current work. At AeroBay he builds custom Moodle features for different user roles: dashboards, attendance, reports and enrollment automation.", "You can see public Moodle work too. LMS-AeroBay is a Moodle 4.1 codebase with custom local plugins, and aerobay-lms-docker runs Moodle locally in Docker."],
+      "links": [["Moodle project", "projects/moodle-lms.html"], ["Experience", "#experience"]],
+      "next": ["aerobay-lms", "project-docker", "aerobay-role"],
+      "source": "index.html",
+      "facts": ["custom Moodle experiences", "A Moodle 4.1 codebase with the custom work kept in local plugins", "Two containers that run a Moodle codebase locally"]
+    },
+    {
+      "id": "projects",
+      "ask": ["What projects has he developed?", "Show me his projects", "Explain his projects", "What has he built?", "List his projects", "What is his best project?", "Featured projects"],
+      "answer": ["Four projects are public, with code you can read:"],
+      "list": ["Moodle LMS Customization Platform: Moodle 4.1 with custom local plugins", "Learning Management System: an ASP.NET MVC portal from his Techpile internship", "Moodle Docker Environment: PHP 8.3 and MySQL 8.0 containers for local Moodle work", "This Portfolio: a 3D solar system in Three.js"],
+      "links": [["Projects", "#projects"], ["GitHub profile", "https://github.com/angad64553"]],
+      "next": ["aerobay-lms", "project-techpile", "project-docker"],
+      "source": "index.html",
+      "facts": ["Four public repositories", "Moodle LMS Customization Platform", "Learning Management System", "Moodle Docker Environment", "This Portfolio"]
+    },
+    {
+      "id": "aerobay-lms",
+      "subject": "aerobay lms project",
+      "ask": ["What is AeroBay LMS?", "Tell me about the AeroBay LMS project", "Explain LMS-AeroBay", "Tell me about the Moodle project", "Moodle LMS Customization Platform", "What does the Moodle LMS project do?"],
+      "answer": ["The name can mean two things. AeroBay’s own production platform is confidential, so it isn’t shown here.", "LMS-AeroBay is the public demo codebase: Moodle 4.1 with custom local plugins. Staff can approve or reject enrollments one at a time or in bulk, find students who have not attempted any quiz, and collect feedback through a form."],
+      "links": [["How it works", "projects/moodle-lms.html"], ["Code on GitHub", "https://github.com/angad64553/LMS-AeroBay"]],
+      "next": ["project-docker", "moodle-experience", "project-techpile"],
+      "facets": {
+        "code": { "answer": ["The public code is in the LMS-AeroBay repository on GitHub."], "links": [["LMS-AeroBay", "https://github.com/angad64553/LMS-AeroBay"]] },
+        "stack": { "answer": ["It uses PHP, Moodle 4.1, MySQL and JavaScript."] },
+        "more": { "answer": ["Three local plugins hold the custom work: local_studentmanagement handles enrollments and the report on students without quiz attempts, local_feedback adds the feedback form, and local_aerobay_dashboard greets students with the number of courses they are enrolled in."] }
+      },
+      "source": "index.html",
+      "facts": ["approve or reject enrollments one at a time or in bulk", "students who have not attempted any quiz", "local_studentmanagement", "local_feedback", "local_aerobay_dashboard", "PHP, Moodle 4.1, MySQL, JavaScript"]
+    },
+    {
+      "id": "project-techpile",
+      "subject": "techpile lms project",
+      "ask": ["Tell me about the Techpile LMS", "Tell me about the ASP.NET project", "Explain the .NET LMS project", "What is LMS-by-Techpile?", "Tell me about the C# project", "What did he build at Techpile?", "Student portal project"],
+      "answer": ["The Learning Management System from his Techpile internship is an academic portal with separate student and admin areas. It covers batches, video lectures, notes, and assignments with file submissions."],
+      "links": [["How it works", "projects/techpile-lms.html"], ["Code on GitHub", "https://github.com/angad64553/LMS-by-Techpile"]],
+      "next": ["techpile-internship", "aerobay-lms", "skills-data"],
+      "facets": {
+        "code": { "answer": ["The code is in the LMS-by-Techpile repository on GitHub."], "links": [["LMS-by-Techpile", "https://github.com/angad64553/LMS-by-Techpile"]] },
+        "stack": { "answer": ["It uses C#, ASP.NET MVC 5, SQL Server, ADO.NET and jQuery."] },
+        "when": { "answer": ["He built it during his Techpile internship, which ran from August to October 2024."] },
+        "more": { "answer": ["Three controllers do the work: Home for visitors and sign-in, Admin for managing content and students, and Student for lectures, notes and submissions. The data lives in a SQL Server database."] }
+      },
+      "source": "index.html",
+      "facts": ["separate student and admin areas for batches, video lectures, notes and assignments, including file submissions", "C#, ASP.NET MVC 5, SQL Server, ADO.NET, jQuery"]
+    },
+    {
+      "id": "project-docker",
+      "subject": "docker project",
+      "ask": ["Tell me about the Docker project", "What is the Moodle Docker environment?", "Explain aerobay-lms-docker", "How does he run Moodle locally?", "Docker compose setup"],
+      "answer": ["The Moodle Docker Environment runs a Moodle codebase locally with two containers: PHP 8.3 with Apache, and MySQL 8.0. The code is mounted from the host, so edits apply without rebuilding the image."],
+      "links": [["How it works", "projects/moodle-docker.html"], ["Code on GitHub", "https://github.com/angad64553/aerobay-lms-docker"]],
+      "next": ["aerobay-lms", "skills-cloud", "moodle-experience"],
+      "facets": {
+        "code": { "answer": ["The code is in the aerobay-lms-docker repository on GitHub."], "links": [["aerobay-lms-docker", "https://github.com/angad64553/aerobay-lms-docker"]] },
+        "stack": { "answer": ["It uses Docker Compose, PHP 8.3, Apache and MySQL 8.0."] },
+        "more": { "answer": ["Moodle answers on port 8080 and MySQL on port 3307. Moodle’s code, its data folder and the database files all stay on the host, so containers can be rebuilt without losing anything."] }
+      },
+      "source": "index.html",
+      "facts": ["The code is mounted from the host, so edits apply without rebuilding the image", "Docker Compose, PHP 8.3, Apache, MySQL 8.0", "8080:80", "3307:3306"]
+    },
+    {
+      "id": "project-portfolio",
+      "subject": "portfolio site project",
+      "ask": ["How was this website built?", "Tell me about this portfolio", "How is this site made?", "What is this 3D solar system built with?", "Who made this website?", "Is this built with Three.js?", "What framework does this site use?"],
+      "answer": ["This site is a real-time 3D solar system built with Three.js in plain HTML, CSS and JavaScript. It has custom shaders, live GitHub data, this scripted assistant and no build step."],
+      "links": [["How it works", "projects/portfolio.html"], ["Code on GitHub", "https://github.com/angad64553/angad64553.github.io"]],
+      "next": ["tour", "assistant", "skills-frontend"],
+      "facets": {
+        "code": { "answer": ["The code for this site is on GitHub."], "links": [["angad64553.github.io", "https://github.com/angad64553/angad64553.github.io"]] },
+        "stack": { "answer": ["It uses Three.js, WebGL, JavaScript and CSS, and it is published with GitHub Pages."] }
+      },
+      "source": "index.html",
+      "facts": ["A real-time 3D solar system built with Three.js in plain HTML, CSS and JavaScript", "custom shaders, live GitHub data, a scripted assistant and no build step", "GitHub Pages"]
+    },
+    {
+      "id": "education",
+      "ask": ["What is his educational background?", "Tell me about his education", "Which college did he attend?", "What degree does he have?", "Where did he study?", "Is he a graduate?", "When did he graduate?", "Did he study computer science?"],
+      "answer": ["Angad studied B.Tech in Computer Science at SR Institute of Management & Technology, Lucknow, from 2021 to 2025."],
+      "links": [["Education", "#education"]],
+      "next": ["certifications", "experience", "skills"],
+      "facets": {
+        "when": { "answer": ["From 2021 to 2025."] },
+        "where": { "answer": ["At SR Institute of Management & Technology in Lucknow."] }
+      },
+      "source": "index.html",
+      "facts": ["B.Tech, Computer Science", "SR Institute of Management & Technology, Lucknow", "2021 to 2025"]
+    },
+    {
+      "id": "certifications",
+      "ask": ["What certifications does he have?", "Is he certified?", "Tell me about his certificates", "Does he have an IBM certificate?", "OCTANET or CODTECH certificate"],
+      "answer": ["He lists three certifications:"],
+      "list": ["Data Science Foundations, IBM", "Web Development, OCTANET", "Web Development, CODTECH"],
+      "links": [["Certifications", "#credentials"]],
+      "next": ["education", "skills", "experience"],
+      "source": "index.html",
+      "facts": ["Data Science Foundations", "IBM", "OCTANET", "CODTECH"]
+    },
+    {
+      "id": "contact",
+      "ask": ["How can I contact him?", "How do I get in touch?", "What is his email?", "What is his phone number?", "Can I message him on WhatsApp?", "Contact details", "Send him a message", "How can I reach Angad?"],
+      "answer": ["The simplest way is email: angad64553@gmail.com. You can also call or WhatsApp +91 70524 78516, find him on LinkedIn, or use the contact form."],
+      "links": [["Email Angad", "mailto:angad64553@gmail.com"], ["WhatsApp", "https://wa.me/917052478516"], ["LinkedIn", "https://www.linkedin.com/in/angad-sharma-64553-"], ["Contact form", "#contact"]],
+      "next": ["hire", "resume", "location"],
+      "source": "index.html",
+      "facts": ["angad64553@gmail.com", "+91 70524 78516", "WhatsApp", "LinkedIn", "Send a message"]
+    },
+    {
+      "id": "resume",
+      "ask": ["Can I download his resume?", "Where is his CV?", "Show me his resume", "Do you have a PDF of his resume?", "Download CV", "Print resume"],
+      "answer": ["Yes. Open the résumé page and choose “Print or save as PDF” to keep a copy."],
+      "links": [["Open the résumé", "resume.html"]],
+      "next": ["experience", "contact", "skills"],
+      "source": "resume.html",
+      "facts": ["Print or save as PDF"]
+    },
+    {
+      "id": "hire",
+      "ask": ["Is he available for hire?", "Is he open to work?", "Can I hire him?", "Is he looking for a job?", "Does he do freelance work?", "What is his notice period?", "I have a job for him", "Can he work with us?"],
+      "answer": ["The contact section invites messages about roles, platform challenges and product ideas, so it’s best to ask him directly. I don’t have verified information about his availability."],
+      "links": [["Contact", "#contact"], ["Résumé", "resume.html"]],
+      "next": ["contact", "experience", "skills"],
+      "source": "index.html",
+      "facts": ["Have a role, platform challenge or product idea"]
+    },
+    {
+      "id": "why-hire",
+      "ask": ["Why should we hire him?", "Why should I hire Angad?", "Why Angad?", "What makes him a good candidate?", "Is he a good fit for our team?"],
+      "answer": ["That’s for you to judge, but this is what the portfolio shows:"],
+      "list": ["Current work on Moodle, PHP and MySQL as SDE and LMS Associate at AeroBay", "Four public projects with code you can read", "Two developer internships and a B.Tech in Computer Science"],
+      "links": [["Projects", "#projects"], ["Résumé", "resume.html"], ["Contact", "#contact"]],
+      "next": ["projects", "experience", "contact"],
+      "source": "index.html",
+      "facts": ["SDE & LMS Associate", "Four public repositories", "Two developer internships", "B.Tech, Computer Science"]
+    },
+    {
+      "id": "full-stack",
+      "ask": ["Is he a full stack developer?", "Full stack experience", "Can he do both frontend and backend?", "Does he do full stack development?"],
+      "answer": ["Yes, his work covers both sides. At AeroBay he works across PHP, MySQL, JavaScript and UI implementation, and at Techpile he was a Full Stack Development Intern."],
+      "links": [["Experience", "#experience"], ["Skills", "#skills"]],
+      "next": ["skills-backend", "skills-frontend", "projects"],
+      "source": "index.html",
+      "facts": ["Working across PHP, MySQL, JavaScript, UI implementation", "Full Stack Development Intern"]
+    },
+    {
+      "id": "location",
+      "ask": ["Where is he based?", "Where does he live?", "What is his location?", "Which city is he in?", "Which country is he from?"],
+      "answer": ["Angad is based in Noida, Uttar Pradesh, India."],
+      "links": [["Contact", "#contact"]],
+      "next": ["current", "contact", "education"],
+      "source": "index.html",
+      "facts": ["Based in Noida, Uttar Pradesh, India"]
+    },
+    {
+      "id": "github",
+      "ask": ["What is his GitHub?", "Show me his GitHub profile", "How active is he on GitHub?", "Where can I see his code?", "GitHub activity", "How many contributions does he have?", "Does he have open source code?", "Show me the code"],
+      "answer": ["His GitHub profile is angad64553. The GitHub section of this site shows live contributions, the latest commit and his main repositories."],
+      "links": [["Live activity", "#github"], ["GitHub profile", "https://github.com/angad64553"]],
+      "next": ["projects", "aerobay-lms", "project-portfolio"],
+      "source": "index.html",
+      "facts": ["@angad64553", "Live GitHub activity", "Latest public commit"]
+    },
+    {
+      "id": "social",
+      "ask": ["What are his social profiles?", "Is he on LinkedIn?", "What is his LinkedIn?", "Is he on Instagram or Facebook?", "Social media links"],
+      "answer": ["You can find him on LinkedIn, GitHub, Instagram and Facebook."],
+      "links": [["LinkedIn", "https://www.linkedin.com/in/angad-sharma-64553-"], ["GitHub", "https://github.com/angad64553"], ["Instagram", "https://www.instagram.com/angad.sharma14/"], ["Facebook", "https://www.facebook.com/angad64553"]],
+      "next": ["contact", "github", "resume"],
+      "source": "index.html",
+      "facts": ["LinkedIn", "GitHub"]
+    },
+    {
+      "id": "approach",
+      "ask": ["How does he work?", "What is his approach?", "What is his process?", "How does he solve problems?", "What is his working style?", "How does he debug?"],
+      "answer": ["He describes four steps:"],
+      "list": ["Observe: reproduce it on the real system", "Model: map the routes, roles and data", "Build: make small, reviewable changes", "Verify: prove it in production"],
+      "links": [["About Angad", "#about"]],
+      "next": ["aerobay-role", "projects", "skills"],
+      "source": "index.html",
+      "facts": ["Reproduce it on the real system", "Map the routes, roles and data", "Make small, reviewable changes", "Prove it in production"]
+    },
+    {
+      "id": "tour",
+      "ask": ["How do I use this site?", "How do I navigate?", "How do I explore the planets?", "Which planet is which section?", "What do the planets mean?", "Give me a tour", "Help me explore the portfolio", "What does the Sun represent?"],
+      "answer": ["Scroll to travel outward from the Sun, or choose a planet on the home page. Each one is a section: Mercury is About, Venus is Experience, Earth is Skills, Mars is Projects, the asteroid belt is GitHub, and Jupiter is Contact.", "Press Ctrl K (Command K on a Mac) to jump anywhere."],
+      "links": [["Start at the Sun", "#home"]],
+      "next": ["who", "projects", "project-portfolio"],
+      "source": "index.html",
+      "facts": ["Mercury", "Venus", "Earth", "Mars", "Asteroid belt", "Jupiter"]
+    },
+    {
+      "id": "assistant",
+      "ask": ["What are you?", "Are you an AI?", "Are you a real person?", "Are you ChatGPT?", "Who made you?", "How do you work?", "Are you a robot?", "Is this a real AI assistant?", "Who are you?"],
+      "answer": ["I’m a scripted assistant, not an AI language model. I compare your question with a small set of prepared answers taken from this portfolio. It all happens in your browser."],
+      "links": [["How this site is built", "projects/portfolio.html"]],
+      "next": ["help", "privacy", "who"]
+    },
+    {
+      "id": "privacy",
+      "ask": ["Do you store my messages?", "Is this chat private?", "Do you save my data?", "Is my data safe?", "Do you collect information?", "Who can see this chat?"],
+      "answer": ["Nothing you type here is sent anywhere or saved. The chat is gone when you close it or leave the page."],
+      "next": ["assistant", "contact", "help"]
+    },
+    {
+      "id": "help",
+      "ask": ["What can you do?", "Help", "What can I ask?", "What do you know?", "Give me some options", "What questions can you answer?"],
+      "answer": ["I can answer questions about Angad’s experience, skills, projects, education, certifications and contact details, and point you to the right part of the site."],
+      "next": ["who", "projects", "contact"]
+    },
+    {
+      "id": "hello",
+      "ask": ["Hello", "How are you?", "What’s up"],
+      "answer": ["Hello! What would you like to know about Angad?"],
+      "next": ["who", "experience", "projects"]
+    },
+    {
+      "id": "thanks",
+      "ask": ["Thanks", "That was helpful", "Great", "Perfect", "Nice", "Awesome"],
+      "answer": ["You’re welcome. Is there anything else you’d like to know?"],
+      "next": ["contact", "resume", "projects"]
+    },
+    {
+      "id": "bye",
+      "ask": ["Bye"],
+      "answer": ["Goodbye, and thanks for visiting. Angad is one message away if you need him."],
+      "links": [["Contact", "#contact"]],
+      "next": ["contact", "resume"]
+    }
+  ],
+
+  "skills": [
+    { "name": "Moodle", "match": ["moodle"], "entry": "moodle-experience" },
+    { "name": "PHP", "match": ["php"], "note": "He uses it for Moodle work at AeroBay and in the public LMS-AeroBay plugins.", "links": [["Moodle project", "projects/moodle-lms.html"]] },
+    { "name": "MySQL", "match": ["mysql"], "note": "At AeroBay that includes schema design and query optimization.", "links": [["Experience", "#experience"]] },
+    { "name": "SQL Server", "match": ["sql server", "mssql"], "note": "It is the database behind the LMS from his Techpile internship.", "links": [["The LMS project", "projects/techpile-lms.html"]] },
+    { "name": "JavaScript", "match": ["javascript", "js", "es6"], "note": "He has used it at AeroBay and Techpile, and this site is written in it.", "links": [["How this site is built", "projects/portfolio.html"]] },
+    { "name": "jQuery", "match": ["jquery"], "note": "He used it in the LMS from his Techpile internship.", "links": [["The LMS project", "projects/techpile-lms.html"]] },
+    { "name": "Bootstrap", "match": ["bootstrap"], "note": "The interface of his Techpile LMS uses it.", "links": [["The LMS project", "projects/techpile-lms.html"]] },
+    { "name": "HTML5", "match": ["html", "html5"], "note": "This site is hand-written HTML.", "links": [["How this site is built", "projects/portfolio.html"]] },
+    { "name": "CSS3", "match": ["css", "css3"], "note": "This site’s styles are plain CSS, without a framework.", "links": [["How this site is built", "projects/portfolio.html"]] },
+    { "name": "C#", "match": ["c#", "csharp", "c sharp"], "note": "He used it with ASP.NET MVC during his Techpile internship.", "links": [["The LMS project", "projects/techpile-lms.html"]] },
+    { "name": ".NET MVC", "match": [".net", "dotnet", "asp.net", "asp", "mvc", ".net mvc", "asp.net mvc"], "note": "The LMS from his Techpile internship is built on ASP.NET MVC 5.", "links": [["The LMS project", "projects/techpile-lms.html"]] },
+    { "name": "Java", "match": ["java"], "note": "None of the public projects on this site use it, so ask him about it directly.", "links": [["Skills", "#skills"]] },
+    { "name": "REST APIs", "match": ["rest", "rest api", "rest apis", "restful", "restful api", "restful apis", "api", "apis"], "note": "It sits with his backend and Moodle skills.", "links": [["Skills", "#skills"]] },
+    { "name": "Docker", "match": ["docker", "container", "containers", "docker compose"], "note": "He built a two-container setup that runs Moodle locally on PHP 8.3 and MySQL 8.0.", "links": [["Docker project", "projects/moodle-docker.html"]] },
+    { "name": "Git and GitHub", "match": ["git", "version control"], "note": "All four public projects are on GitHub.", "links": [["GitHub activity", "#github"]] },
+    { "name": "GitHub Actions", "match": ["github actions"], "note": "It is part of his delivery and cloud skills.", "links": [["Skills", "#skills"]] },
+    { "name": "Linux", "match": ["linux", "ubuntu"], "note": "He lists Ubuntu specifically.", "links": [["Skills", "#skills"]] },
+    { "name": "AWS EC2", "match": ["aws", "ec2", "amazon web services", "aws ec2"], "note": "It is part of his delivery and cloud skills, for running Linux servers.", "links": [["Skills", "#skills"]] },
+    { "name": "Cloudflare and DNS", "match": ["cloudflare", "dns"], "note": "It is part of his delivery and cloud skills.", "links": [["Skills", "#skills"]] },
+    { "name": "SSL", "match": ["ssl", "https"], "note": "It is part of his delivery and cloud skills.", "links": [["Skills", "#skills"]] },
+    { "name": "Postman", "match": ["postman"], "note": "He lists it for debugging APIs.", "links": [["Skills", "#skills"]] },
+    { "name": "VS Code", "match": ["vs code", "vscode", "visual studio code"], "note": "It is in his tooling list.", "links": [["Skills", "#skills"]] },
+    { "name": "Zsh", "match": ["zsh"], "note": "It is in his tooling list.", "links": [["Skills", "#skills"]] },
+    { "name": "Three.js", "match": ["three.js", "threejs", "three js"], "entry": "project-portfolio" }
+  ],
+
+  "notCovered": ["salary", "ctc", "package", "pay", "income", "age", "birthday", "date of birth", "dob", "married", "wife", "husband", "girlfriend", "boyfriend", "relationship", "family", "father", "mother", "parents", "brother", "sister", "friend", "friends", "religion", "caste", "politics", "boss", "manager", "ceo", "founder", "password", "passwords", "bank", "home address", "blood group", "height", "weight", "cgpa", "gpa", "marks", "percentage"],
+
+  "notListed": ["python", "react", "reactjs", "react.js", "angular", "vue", "vue.js", "node", "nodejs", "node.js", "express", "typescript", "next.js", "nextjs", "django", "flask", "laravel", "symfony", "codeigniter", "wordpress", "drupal", "magento", "shopify", "ruby", "rails", "golang", "rust", "kotlin", "swift", "flutter", "react native", "android", "ios", "mongodb", "postgresql", "postgres", "oracle", "redis", "sqlite", "firebase", "kubernetes", "terraform", "ansible", "jenkins", "azure", "gcp", "google cloud", "tensorflow", "pytorch", "pandas", "power bi", "tableau", "excel", "figma", "photoshop", "c++", "scala", "perl", "graphql", "blockchain", "unity", "salesforce", "sap", "tailwind", "sass", "spring", "spring boot", "hadoop", "spark", "kafka", "canvas lms", "blackboard"]
+}

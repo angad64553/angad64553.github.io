@@ -1,0 +1,20 @@
+Where the planet maps come from
+===============================
+
+The source maps are public-domain material from NASA and its partners. Colours were
+adjusted and the poles smoothed so that the maps work on small spheres.
+NASA does not endorse this website.
+
+mercury-*        MESSENGER global colour map
+                 NASA / Johns Hopkins University Applied Physics Laboratory / Carnegie Institution of Washington
+venus-*          Drawn for this site by a script. It is not a photograph.
+earth-*          Blue Marble: Next Generation, July 2004, NASA Earth Observatory
+earth-clouds-*   Blue Marble, 2002, NASA Goddard Space Flight Center
+earth-lights-*   Black Marble, 2016, NASA Earth Observatory
+moon-*           Lunar Reconnaissance Orbiter colour map (CGI Moon Kit), NASA Scientific Visualization Studio
+mars-*           Viking colour mosaic, NASA / JPL / USGS
+jupiter-*        Cassini map PIA07782, NASA / JPL / Space Science Institute
+galilean-*       Io, Europa, Ganymede and Callisto (top to bottom), NASA 3D Resources
+orbs.webp        The Sun, planets and asteroids of this site, rendered as small icons
+
+The pictures in assets/stills, assets/share and assets/projects are captures of this site's own 3D scene.
