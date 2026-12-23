@@ -63,6 +63,8 @@ export const BELT = { inner: 25.2, outer: 29.2, height: 0.9, view: 27 };
  *   far    distance in planet radii
  *   at     where the planet's centre lands on screen, from -1 to 1 on each axis
  *   face   map longitude turned toward the camera on arrival
+ * At the belt there is no planet to frame, so the camera stands `back` from its outer edge, `rise`
+ * above its plane, and looks at a point `aside` the Sun at the height `aim`.
  * `tall` overrides values for upright screens. There the distance and height come from
  * the free space above the text, so only the horizontal place in `at` counts.
  */
@@ -71,7 +73,7 @@ export const STATIONS = {
     venus: { phase: 58, side: 1, lift: 17, far: 4.7, at: [-0.42, 0.0], roll: 5, face: 0, tall: { at: [-0.08, 0] } },
     earth: { phase: 84, side: -1, lift: 19, far: 4.7, at: [0.40, 0.0], roll: -8, face: 66, tall: { at: [0.1, 0] } },
     mars: { phase: 56, side: 1, lift: 21, far: 4.8, at: [-0.42, 0.0], roll: 6, face: -60, tall: { at: [-0.1, 0] } },
-    belt: { roll: -9, fov: 44, at: [0.2, 0.08], aside: 12.5, tall: { fov: 54, at: [0, 0], aside: 3 } },
+    belt: { roll: -9, fov: 44, at: [0.2, 0.08], aside: 12.5, back: 0.5, rise: 1.15, aim: -0.6, tall: { fov: 54, at: [0, 0], aside: 3, back: 2.2, rise: 0, aim: 0 } },
     jupiter: { phase: 52, side: -1, lift: 9, far: 4.3, at: [0.46, 0.02], roll: -5, face: -44, tall: { at: [0.06, 0] } }
 };
 

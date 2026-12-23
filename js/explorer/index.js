@@ -5,6 +5,7 @@
  * a planet opens its panel; links in the menu fly straight to their section.
  * Drawing stops whenever no part of space is on screen.
  */
+import { createCalm } from './calm.js';
 import { STOPS } from './config.js';
 import { createInteractions } from './interactions.js';
 import { chooseTier, probe } from './quality.js';
@@ -39,13 +40,24 @@ export async function createExplorer({ host, hero, onLost }) {
     let visible = true;
     let travelling = false;
     let interval = -1;
+    let wanted = null;
     let frameId = 0;
     let last = 0;
     let idle = 0;
     let settled = 0;
+    let gone = 0;
     let destroyed = false;
 
     /* ---------- Reading the page ---------- */
+    /* The hero fades as it scrolls away, so its words never slide across the Sun. */
+    const fadeHero = (bottom) => {
+        const next = Math.round(Math.min(1, Math.max(0, (0.86 - bottom) / 0.28)) * 100) / 100;
+        if (next === gone) return;
+        gone = next;
+        hero.style.setProperty('--gone', gone);
+        hero.classList.toggle('is-gone', gone > 0.6);
+    };
+
     const readScroll = () => {
         const height = window.innerHeight;
         let progress = 0;
@@ -54,7 +66,7 @@ export async function createExplorer({ host, hero, onLost }) {
         stages.forEach((stage, i) => {
             const rect = stage.getBoundingClientRect();
             if (rect.top < height && rect.bottom > 0) visible = true;
-            if (i === 0) return;
+            if (i === 0) { fadeHero(rect.bottom / height); return; }
             const entered = Math.min(1, Math.max(0, (height - rect.top) / height));
             // Without motion the view changes in one step, once a section is mostly in view.
             progress += rig.still ? Number(entered > 0.55) : entered;
@@ -66,13 +78,16 @@ export async function createExplorer({ host, hero, onLost }) {
 
         const now = Math.min(STOPS.length - 1, Math.floor(progress + 0.001));
         if (now !== interval) {
-            // Entering a new leg of the trip: turn the next planet, and fetch its close-up map.
-            const forward = now >= interval;
+            // Entering a new leg of the trip: turn the next planet, and plan its close-up map.
+            const ahead = STOPS[Math.min(STOPS.length - 1, now >= interval ? now + 1 : now)];
             interval = now;
-            const ahead = STOPS[Math.min(STOPS.length - 1, forward ? now + 1 : now)];
             world.face(ahead);
-            if (progress > 0.02) world.loadDetail(STOPS[now]);
-            world.loadDetail(ahead);
+            wanted = [STOPS[now], ahead];
+        }
+        // Close-up maps wait until the trip begins, so the first view stays light.
+        if (wanted && progress > 0.02) {
+            wanted.forEach(world.loadDetail);
+            wanted = null;
         }
         if (rig.focus && window.scrollY > height * 0.22) close({ keepFocus: true });
     };
@@ -93,18 +108,20 @@ export async function createExplorer({ host, hero, onLost }) {
         readScroll();
         if (document.hidden || !visible) return;
         const frozen = paused || rig.still;
+        const fading = calm.update(dt, { still: rig.still, focused: Boolean(rig.focus), away: travelling, gone: gone > 0.5 });
         world.update(dt, frozen);
         world.render();
         if (rig.shown < 0.6 && !rig.focus) interactions.draw();
         if (!frozen) world.quality.sample((now - settled) / 1000);
         settled = now;
         // When nothing moves, draw a few more frames to finish easing, then rest.
-        idle = frozen && !rig.moving ? idle + 1 : 0;
+        idle = frozen && !rig.moving && !fading ? idle + 1 : 0;
         if (!frozen || idle < 8) request();
     };
     const request = () => { if (!frameId && !destroyed) frameId = requestAnimationFrame(frame); };
     const wake = () => { idle = 0; if (!frameId) { last = settled = performance.now(); request(); } };
 
+    const calm = createCalm({ header: document.getElementById('site-header'), hero, stages, changed: () => wake() });
     const interactions = createInteractions({
         hero, world, wake,
         isOverview: () => !rig.focus && !travelling && rig.progress < 0.35,
@@ -146,6 +163,7 @@ export async function createExplorer({ host, hero, onLost }) {
             world.quality.reset();
         }
         readBands();
+        calm.measure();
         interactions.measure();
         wake();
     };
@@ -177,6 +195,8 @@ export async function createExplorer({ host, hero, onLost }) {
     const select = (id, { quiet = false } = {}) => {
         const wasOpen = Boolean(rig.focus);
         if (rig.focus === id) return;
+        // The panel lives at the top of the page. Keyboard users can choose a planet from further down.
+        if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' });
         interactions.clear();
         describe(id);
         panel.hidden = true;
@@ -314,10 +334,13 @@ export async function createExplorer({ host, hero, onLost }) {
         cancelAnimationFrame(frameId);
         listeners.abort();
         close({ keepFocus: true });
+        calm.dispose();
         world.dispose();
         canvas.remove();
         hud.hidden = true;
         hero.querySelectorAll('.labels, .leader').forEach((element) => element.remove());
+        hero.style.removeProperty('--gone');
+        hero.classList.remove('is-gone');
         root.classList.remove('is-live', 'is-focused', 'is-travelling', 'is-arriving');
     };
 

@@ -2,6 +2,7 @@
 import {
     AdditiveBlending, BufferAttribute, BufferGeometry, Color, DoubleSide, Group, Mesh, ShaderMaterial, Vector2
 } from '../../assets/vendor/three-0.188.0.js';
+import { CALM, calmUniforms } from './calm.js';
 import { PLANETS, RAD, TAU } from './config.js';
 
 /* Circular orbit, counter-clockwise seen from above, tilted about its line of nodes. */
@@ -27,6 +28,8 @@ uniform vec2 uResolution;
 varying float vAlong;
 varying float vSide;
 varying float vDepth;
+varying float vClear;
+${CALM}
 vec4 at(float f) {
     float a = f * ${TAU.toFixed(6)};
     float x = cos(a) * uRadius, flat_ = -sin(a) * uRadius;
@@ -43,6 +46,7 @@ void main() {
     vAlong = along;
     vSide = side;
     vDepth = here.w;
+    vClear = 1.0 - 0.9 * calm(here);
     gl_Position = here;
 }`;
 
@@ -57,6 +61,7 @@ uniform float uClear;
 varying float vAlong;
 varying float vSide;
 varying float vDepth;
+varying float vClear;
 void main() {
     float across = abs(vSide) * (uWidth + 1.0);
     float line = 1.0 - smoothstep(uWidth - 0.5, uWidth + 0.7, across);
@@ -64,7 +69,7 @@ void main() {
     float trail = exp(-behind * 5.5);
     vec3 colour = mix(vec3(0.20, 0.27, 0.48), uColor, clamp(trail * 1.1 + uGlow * 0.8, 0.0, 1.0));
     float strength = 0.17 + trail * 0.55 + uGlow * 0.42;
-    strength *= smoothstep(4.0, 17.0, vDepth);
+    strength *= smoothstep(4.0, 17.0, vDepth) * vClear;
     // Leave a gap around the planet, so its own path never crosses its face.
     float apart = min(behind, 1.0 - behind) * 6.283185 * uRadius;
     strength *= smoothstep(uClear * 1.15, uClear * 2.4, apart);
@@ -106,7 +111,7 @@ export function createOrbits() {
                 uPhase: { value: 0 },
                 uGlow: { value: 0 },
                 uClear: { value: data.radius },
-                uOpacity: opacity, uWidth: width, uResolution: resolution
+                uOpacity: opacity, uWidth: width, uResolution: resolution, ...calmUniforms
             },
             side: DoubleSide, transparent: true, depthWrite: false, blending: AdditiveBlending
         });

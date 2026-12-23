@@ -3,6 +3,7 @@ import {
     AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, CubeCamera, Group, LinearFilter,
     Mesh, PlaneGeometry, Points, Scene, ShaderMaterial, SphereGeometry, Vector3, WebGLCubeRenderTarget
 } from '../../assets/vendor/three-0.188.0.js';
+import { CALM, calmUniforms } from './calm.js';
 import { NOISE } from './glsl.js';
 import { TAU } from './config.js';
 
@@ -66,11 +67,12 @@ uniform float uTime;
 uniform float uRatio;
 varying vec3 vTint;
 varying float vPower;
+${CALM}
 void main() {
     float twinkle = 1.0 + 0.22 * sin(uTime * (0.5 + look.y * 1.4) + look.y * 80.0) * step(0.35, look.x);
-    vTint = tint;
     vPower = look.x * twinkle;
     gl_Position = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.0);
+    vTint = tint * (1.0 - calm(gl_Position));
     gl_Position.z = gl_Position.w * 0.99999;
     gl_PointSize = (1.75 + 3.6 * look.x * look.x) * max(uRatio, 1.0);
 }`;
@@ -90,6 +92,7 @@ attribute float seed;
 uniform float uTime;
 uniform float uRatio;
 varying float vFade;
+${CALM}
 void main() {
     vec3 p = position + vec3(sin(uTime * 0.05 + seed * 40.0), cos(uTime * 0.04 + seed * 25.0), sin(uTime * 0.045 + seed * 60.0)) * 0.35;
     vec4 view = viewMatrix * vec4(p, 1.0);
@@ -97,6 +100,7 @@ void main() {
     vFade = smoothstep(1.0, 5.0, depth) * smoothstep(60.0, 16.0, depth) * (0.4 + 0.6 * seed);
     gl_PointSize = clamp(26.0 / max(depth, 0.5), 1.0, 7.0) * uRatio;
     gl_Position = projectionMatrix * view;
+    vFade *= 1.0 - calm(gl_Position);
 }`;
 
 const dustFragment = /* glsl */`
@@ -175,7 +179,7 @@ export function createSky(renderer, settings, random) {
     starGeometry.setAttribute('tint', new BufferAttribute(tint, 3));
     starGeometry.setAttribute('look', new BufferAttribute(look, 2));
     const stars = new Points(starGeometry, new ShaderMaterial({
-        vertexShader: starVertex, fragmentShader: starFragment, uniforms: { uTime: time, uRatio: ratio },
+        vertexShader: starVertex, fragmentShader: starFragment, uniforms: { uTime: time, uRatio: ratio, ...calmUniforms },
         transparent: true, depthWrite: false, blending: AdditiveBlending
     }));
     stars.frustumCulled = false;
@@ -205,7 +209,7 @@ export function createSky(renderer, settings, random) {
     dustGeometry.setAttribute('position', new BufferAttribute(dustPosition, 3));
     dustGeometry.setAttribute('seed', new BufferAttribute(seed, 1));
     const dust = new Points(dustGeometry, new ShaderMaterial({
-        vertexShader: dustVertex, fragmentShader: dustFragment, uniforms: { uTime: time, uRatio: ratio },
+        vertexShader: dustVertex, fragmentShader: dustFragment, uniforms: { uTime: time, uRatio: ratio, ...calmUniforms },
         transparent: true, depthWrite: false, blending: AdditiveBlending
     }));
     dust.frustumCulled = false;

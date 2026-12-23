@@ -7,6 +7,7 @@
 import {
     Group, IcosahedronGeometry, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, ShaderMaterial, Vector3
 } from '../../assets/vendor/three-0.188.0.js';
+import { CALM, calmUniforms } from './calm.js';
 import { NOISE } from './glsl.js';
 import { BELT, TAU } from './config.js';
 
@@ -22,6 +23,7 @@ varying vec3 vWorld;
 varying vec3 vLocal;
 varying float vShade;
 varying float vLit;
+${CALM}
 vec3 turn(vec3 v, vec3 axis, float a) {
     return v * cos(a) + cross(axis, v) * sin(a) + axis * dot(axis, v) * (1.0 - cos(a));
 }
@@ -31,6 +33,7 @@ void main() {
     vec3 stretch = vec3(1.0, 0.66 + trait.x * 0.3, 0.80);
     float roll = uTime * spin.w + trait.x * 40.0;
     float size = place.w * smoothstep(uClear * 0.45, uClear, distance(centre, cameraPosition));
+    size *= 1.0 - calm(projectionMatrix * viewMatrix * vec4(centre, 1.0));
     vec3 world = centre + turn(position * stretch, spin.xyz, roll) * size;
     vNormal = turn(normal / stretch, spin.xyz, roll);
     vWorld = world;
@@ -127,7 +130,7 @@ export function createBelt(settings, random) {
     });
 
     const group = new Group();
-    const shared = { uTime: { value: 0 }, uLit: { value: 0 }, uClear: { value: 2 } };
+    const shared = { uTime: { value: 0 }, uLit: { value: 0 }, uClear: { value: 2 }, ...calmUniforms };
     const parts = [];
     const add = (list, detail) => {
         const base = rockGeometry(detail);
@@ -160,13 +163,10 @@ export function createBelt(settings, random) {
             target = Math.min(count, Math.max(0, Math.round(n))) + (n > 0 ? 6 : 0);
             return Math.min(count, n);
         },
-        /*
-         * `near` is 1 while the camera visits the belt. Elsewhere, close rocks stay out of the view.
-         * `beyond` is 1 at Jupiter, where the belt would otherwise drift behind the text.
-         */
-        update(t, dt, near, beyond) {
+        /* `near` is 1 while the camera visits the belt. Elsewhere, close rocks stay out of the view. */
+        update(t, dt, near) {
             shared.uTime.value = t;
-            shared.uClear.value = 2.1 + (1 - near) * 13 + beyond * 13;
+            shared.uClear.value = 2.1 + (1 - near) * 13;
             shared.uLit.value += (target - shared.uLit.value) * (1 - Math.exp(-dt * 0.9));
         },
         finish() { shared.uLit.value = target; },

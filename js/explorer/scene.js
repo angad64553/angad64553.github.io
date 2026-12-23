@@ -112,7 +112,7 @@ export async function createScene({ canvas, tier, still, onProgress }) {
         sun.update(clock.surface);
         sky.update(clock.surface);
         rig.update(dt, clock.surface);
-        belt.update(clock.surface, dt, rig.presence('belt'), rig.presence('jupiter'));
+        belt.update(clock.surface, dt, rig.presence('belt'));
     };
 
     const applySize = () => {
@@ -214,7 +214,7 @@ export async function createScene({ canvas, tier, still, onProgress }) {
             for (const part of [sky, sun, orbits, planets, belt, post]) part.dispose();
             textures.forEach((texture) => { texture.dispose(); texture.image?.close?.(); });
             renderer.dispose();
-            renderer.forceContextLoss();
+            if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
         }
     };
 }

@@ -9,7 +9,7 @@ const hero = document.getElementById('home');
 let explorer = null;
 
 /* ---------- 3D ---------- */
-const MODULES = ['index', 'config', 'interactions', 'quality', 'scene', 'belt', 'camera', 'orbits', 'planets', 'post', 'sky', 'sun', 'glsl'];
+const MODULES = ['index', 'config', 'calm', 'interactions', 'quality', 'scene', 'belt', 'camera', 'orbits', 'planets', 'post', 'sky', 'sun', 'glsl'];
 
 const useStills = () => {
     root.classList.remove('is-live');

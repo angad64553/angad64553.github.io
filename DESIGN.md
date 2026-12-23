@@ -48,6 +48,7 @@ page. `index.js` connects it to scrolling, buttons and the panel.
 | `sun.js`, `planets.js`, `orbits.js`, `belt.js`, `sky.js` | The objects |
 | `camera.js` | Works out each view and flies between them, around the Sun and never through it |
 | `interactions.js` | Pointing, dragging, touch and planet labels |
+| `calm.js` | Fades stars, dust, rocks and orbit lines wherever text is on screen |
 | `quality.js` | Chooses a quality level, then adjusts the resolution to keep motion smooth |
 | `post.js` | Bloom and tone mapping |
 | `glsl.js` | Shader code used by several materials |
@@ -59,6 +60,8 @@ Things to keep in mind when changing it:
 - The Sun is the only light. A planet looks wrong if its bright side does not face the Sun.
 - The camera measures the text on the page and frames each planet in the space that is left, so
   longer text needs no change to the scene.
+- The opening text fades as it scrolls away, so it never slides across the Sun. It stays visible
+  while someone moves through it with the keyboard.
 - Phones start at medium quality. Add `?quality=high`, `medium` or `low` to the address to compare.
 - Drawing stops when space is off screen or the tab is hidden.
 

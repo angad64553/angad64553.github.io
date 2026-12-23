@@ -120,10 +120,10 @@ export class CameraRig {
         if (id === 'belt') {
             // From the outer edge of the belt, looking back through the rocks toward the Sun.
             const angle = 1.15 + (this.still ? 0 : this.time * 0.006) + hold * 0.05 + this.lean.x * 0.02;
-            const r = BELT.outer + 0.5;
-            out.position.set(Math.cos(angle) * r, 1.15 + this.lean.y * 0.12, -Math.sin(angle) * r);
+            const r = BELT.outer + view.back;
+            out.position.set(Math.cos(angle) * r, view.rise + this.lean.y * 0.12, -Math.sin(angle) * r);
             // Aim beside the Sun, so it sits near the edge of the frame.
-            out.target.set(Math.sin(angle) * view.aside, -0.6, Math.cos(angle) * view.aside);
+            out.target.set(Math.sin(angle) * view.aside, view.aim, Math.cos(angle) * view.aside);
             [out.x, out.y] = view.at;
             if (this.upright) this.fit(id, 1, 1, out);
             return out;
