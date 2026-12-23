@@ -48,7 +48,7 @@ page. `index.js` connects it to scrolling, buttons and the panel.
 | `sun.js`, `planets.js`, `orbits.js`, `belt.js`, `sky.js` | The objects |
 | `camera.js` | Works out each view and flies between them, around the Sun and never through it |
 | `interactions.js` | Pointing, dragging, touch and planet labels |
-| `calm.js` | Fades stars, dust, rocks and orbit lines wherever text is on screen |
+| `calm.js` | Fades stars, dust, rocks, orbit lines and far-off bodies wherever text is on screen |
 | `quality.js` | Chooses a quality level, then adjusts the resolution to keep motion smooth |
 | `post.js` | Bloom and tone mapping |
 | `glsl.js` | Shader code used by several materials |

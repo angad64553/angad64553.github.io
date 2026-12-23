@@ -1,10 +1,11 @@
 /*
- * Keeps space quiet behind words. Stars, dust, rocks and orbit lines fade wherever
- * text is on screen, so none of them reads as a stray dot or runs through a letter.
+ * Keeps space quiet behind words. Stars, dust, rocks, orbit lines and far-off bodies fade
+ * wherever text is on screen, so none of them reads as a stray dot or runs through a letter.
  */
-import { Vector4 } from '../../assets/vendor/three-0.188.0.js';
+import { Vector3, Vector4 } from '../../assets/vendor/three-0.188.0.js';
 
 const AREAS = 4;      // the most text areas that can be on screen at once
+const SOFT = 0.1;     // how far the fade reaches beyond the text, on the same scale as uCalm
 
 /* Shared by every material that uses CALM, so one update reaches them all. */
 export const calmUniforms = {
@@ -21,11 +22,24 @@ float calm(vec4 clip) {
     float most = 0.0;
     for (int i = 0; i < ${AREAS}; i++) {
         vec2 outside = max(max(uCalm[i].xy - p, p - uCalm[i].zw), 0.0);
-        most = max(most, uCalmness[i] * (1.0 - smoothstep(0.0, 0.1, length(outside))));
+        most = max(most, uCalmness[i] * (1.0 - smoothstep(0.0, ${SOFT.toFixed(2)}, length(outside))));
     }
     return most;
 }
 `;
+
+const point = new Vector3();
+/* The same measure for one position in the scene. */
+export function calmAt(position, camera) {
+    point.copy(position).project(camera);
+    let most = 0;
+    calmUniforms.uCalm.value.forEach(({ x, y, z, w }, i) => {
+        const outside = Math.hypot(Math.max(x - point.x, point.x - z, 0), Math.max(y - point.y, point.y - w, 0));
+        const t = Math.min(1, outside / SOFT);
+        most = Math.max(most, calmUniforms.uCalmness.value[i] * (1 - t * t * (3 - 2 * t)));
+    });
+    return most;
+}
 
 /* `stages` are the page's openings in travel order; the first one is the hero. */
 export function createCalm({ header, hero, stages, changed }) {

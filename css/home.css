@@ -359,6 +359,7 @@ html:not(.js) .github-more { grid-template-columns: 1fr; }
     .opening::before, .opening-right::before { inset: 0; background: linear-gradient(transparent 26%, rgba(4, 6, 15, 0.7) 50%, rgba(4, 6, 15, 0.86)); }
     .opening-right .opening-copy { align-items: flex-start; }
     .opening-copy > *, .opening-right .opening-copy > * { width: auto; max-width: 36rem; }
+    .opening-copy > .moons { width: 100%; }
     .facts { margin-top: 22px; padding-top: 16px; gap: 10px 28px; }
     /* The pictures are 1.6 times as wide as tall. Each offset centres its planet: half the screen minus the planet's place in the picture. */
     :root:is(.no-3d, :not(.js)) .space { background-size: auto 80svh; background-position: calc(52vw - 82.6svh) -9svh; }
@@ -381,7 +382,7 @@ html:not(.js) .github-more { grid-template-columns: 1fr; }
     .place { font-size: 0.9375rem; }
     .opening-copy h2 { font-size: 1.8125rem; margin: 8px 0 14px; }
     .opening-copy .intro { font-size: 1.0625rem; line-height: 1.5; }
-    .moons { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; }
+    .moons { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; margin-top: 20px; }
     .moons li:first-child, .moons li:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {

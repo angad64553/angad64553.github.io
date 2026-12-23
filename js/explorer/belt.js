@@ -163,10 +163,13 @@ export function createBelt(settings, random) {
             target = Math.min(count, Math.max(0, Math.round(n))) + (n > 0 ? 6 : 0);
             return Math.min(count, n);
         },
-        /* `near` is 1 while the camera visits the belt. Elsewhere, close rocks stay out of the view. */
-        update(t, dt, near) {
+        /*
+         * `near` is 1 while the camera visits the belt. Elsewhere, close rocks stay out of the view.
+         * `beyond` is 1 at Jupiter, where rocks would otherwise cross its face like specks of dirt.
+         */
+        update(t, dt, near, beyond) {
             shared.uTime.value = t;
-            shared.uClear.value = 2.1 + (1 - near) * 13;
+            shared.uClear.value = 2.1 + (1 - near) * 13 + beyond * 13;
             shared.uLit.value += (target - shared.uLit.value) * (1 - Math.exp(-dt * 0.9));
         },
         finish() { shared.uLit.value = target; },

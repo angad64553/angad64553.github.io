@@ -2,6 +2,7 @@
 import {
     AdditiveBlending, BackSide, Color, Group, Mesh, ShaderMaterial, SphereGeometry, Vector3, Vector4
 } from '../../assets/vendor/three-0.188.0.js';
+import { calmAt } from './calm.js';
 import { LIMB } from './glsl.js';
 import { DISTANT, MOONS, PLANETS, RAD, TAU } from './config.js';
 import { orbitPosition } from './orbits.js';
@@ -34,6 +35,7 @@ uniform float uWrap;
 uniform float uNight;
 uniform vec3 uRim;
 uniform float uRimPower;
+uniform float uQuiet;
 varying vec2 vUv;
 varying vec3 vNormal;
 varying vec3 vEast;
@@ -144,7 +146,7 @@ void main() {
     float rim = pow(1.0 - mu, 3.2);
     result += uRim * rim * uRimPower * smoothstep(-0.28, 0.55, facing);
     result += vec3(0.030, 0.052, 0.120) * pow(1.0 - mu, 4.0) * 0.55;
-    gl_FragColor = vec4(result, 1.0);
+    gl_FragColor = vec4(result * uQuiet, 1.0);
 }`;
 
 const haloVertex = /* glsl */`
@@ -202,7 +204,8 @@ export function createPlanets(textures) {
                 uWrap: { value: options.wrap ?? 0.03 },
                 uNight: { value: options.night || 1 },
                 uRim: { value: new Color(options.rim || '#000000') },
-                uRimPower: { value: options.rimPower || 0 }
+                uRimPower: { value: options.rimPower || 0 },
+                uQuiet: { value: 1 }
             }
         });
         materials.push(material);
@@ -279,7 +282,7 @@ export function createPlanets(textures) {
          * `orbit` is the clock for orbits, `t` for surfaces; hovering slows only the first.
          * `presence(id)` says how fully each planet is shown, from 0 (distant) to 1.
          */
-        update(orbit, t, dt, presence, instant, eye) {
+        update(orbit, t, dt, presence, instant, camera) {
             time.value = t;
             const settle = instant ? 1 : 1 - Math.exp(-dt * 2.6);
             for (const body of Object.values(bodies)) {
@@ -304,7 +307,7 @@ export function createPlanets(textures) {
                     orbitPosition(local, data.orbit * parent.radius * body.size, data.inclination, 0, data.start + (t / data.period) * 360);
                     body.position.copy(parent.position).add(local);
                     // A moon that swings close to the camera shrinks, so it never fills the screen.
-                    const room = Math.min(1, Math.max(0, (body.position.distanceTo(eye) / parent.radius - 0.8) / 1.3));
+                    const room = Math.min(1, Math.max(0, (body.position.distanceTo(camera.position) / parent.radius - 0.8) / 1.3));
                     body.mesh.scale.setScalar(body.radius * body.size * room * (1 + (body.material.uniforms.uGlow?.value || 0) * 0.7));
                     // Large moons keep one face toward their planet.
                     body.mesh.rotation.y = Math.atan2(-local.z, local.x) + Math.PI;
@@ -318,6 +321,12 @@ export function createPlanets(textures) {
                     body.spin += turn;
                     body.mesh.rotation.y = body.spin;
                 }
+            }
+            // Moons and far-off planets dim while they pass behind words. The planet being visited never does.
+            for (const { isMoon, material, position, size } of Object.values(bodies)) {
+                const { uGlow, uQuiet } = material.uniforms;
+                const importance = isMoon ? (uGlow?.value || 0) * 0.5 : (size - DISTANT) / (1 - DISTANT);
+                uQuiet.value = 1 - 0.8 * calmAt(position, camera) * (1 - importance);
             }
             const shadow = bodies.jupiter.material.uniforms.uMoons.value;
             jupiterMoons.forEach((moon, i) => shadow[i].set(moon.position.x, moon.position.y, moon.position.z, moon.radius * moon.size));

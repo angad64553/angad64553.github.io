@@ -106,13 +106,13 @@ export async function createScene({ canvas, tier, still, onProgress }) {
         clock.speed += (clock.goal - clock.speed) * (1 - Math.exp(-dt * 5));
         clock.surface += step;
         clock.orbit += step * clock.speed;
-        planets.update(clock.orbit, clock.surface, step, rig.presence, rig.still || first || frozen, camera.position);
+        planets.update(clock.orbit, clock.surface, step, rig.presence, rig.still || first || frozen, camera);
         first = false;
         orbits.update(clock.orbit, dt, highlighted);
         sun.update(clock.surface);
         sky.update(clock.surface);
         rig.update(dt, clock.surface);
-        belt.update(clock.surface, dt, rig.presence('belt'));
+        belt.update(clock.surface, dt, rig.presence('belt'), rig.presence('jupiter'));
     };
 
     const applySize = () => {
