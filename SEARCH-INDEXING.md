@@ -1,74 +1,42 @@
-# Portfolio search indexing
+# Search indexing
 
-Preferred public portfolio: https://angad.onslate.in/
+This site has one public address, and every SEO signal uses it:
+`https://angad64553.github.io/`
 
-GitHub Pages remains accessible: https://angad64553.github.io/
+## What the site declares
 
-## SEO configuration updated on 2026-10-12
+- Canonical, Open Graph, Twitter, and JSON-LD URLs on `index.html` and
+  `resume.html` use this address.
+- `sitemap.xml` lists the homepage and the résumé.
+- `robots.txt` allows crawling and points to this site's sitemap.
+- `404.html` and `thankyou.html` are `noindex` and are not in the sitemap.
+- Sample figures in the mock interfaces are marked `data-nosnippet`, so they
+  don't appear in search snippets.
 
-The homepage and résumé canonical URLs, social metadata, JSON-LD references,
-and sitemap now use the Slate domain. Both hosts serve the same source code;
-relative navigation and asset paths continue to work on either host. Crawling
-remains allowed, and `robots.txt` declares the Slate sitemap.
+`python3 -B tests/verify_seo.py` checks all of this. Run it before publishing.
 
-Deploy the updated source to both platforms before checking live metadata.
-No deployment or Search Console request is performed by these repository edits.
+## Search Console steps (manual)
 
-## Historical checks on 2026-10-10 (before the Slate SEO update)
+1. Open the URL-prefix property `https://angad64553.github.io/`.
+2. `index.html` carries two `google-site-verification` tags. The first is this
+   site's original tag. Before removing either one, check in
+   **Settings → Ownership verification** which tag this property uses.
+3. Under **Sitemaps**, submit `https://angad64553.github.io/sitemap.xml`.
+4. Inspect the homepage and `resume.html`, run **Test live URL**, then choose
+   **Request indexing**.
+5. In the inspection result, compare the user-declared canonical with the one
+   Google selected. They should match after Google recrawls the pages.
 
-- The public GitHub Pages homepage returns HTTP 200 and matches local `index.html`.
-- Canonical URL, Open Graph URL, and JSON-LD URLs use the GitHub Pages address.
-- Live `robots.txt` permits crawling and points to the GitHub Pages sitemap.
-- Live `sitemap.xml` lists the homepage and `resume.html` at the GitHub Pages address.
-- The old domain `angad07.com` fails DNS resolution from this environment.
-- `/portfolio-website/` returns HTTP 404; do not use it as the portfolio link.
+Canonical tags and sitemaps are hints. Google decides what to index and when,
+so changes can take weeks to show, and rankings are not guaranteed.
 
-These checks do not establish Google's chosen canonical URL or indexing status.
-Those are visible in the owner's Google Search Console account.
+## Keeping it accurate
 
-## Remaining account actions
-
-These requests have NOT been submitted by this repository change.
-
-1. Open [Google Search Console](https://search.google.com/search-console).
-   Select or add the URL-prefix property `https://angad.onslate.in/`.
-   The existing Google verification meta tag is preserved. Verify ownership of
-   the Slate property; if it requires a different token, add the verification
-   method supplied by Search Console without removing the existing tag.
-2. Inspect `https://angad.onslate.in/` and `https://angad.onslate.in/resume.html`, run **Test live URL**, then choose
-   **Request indexing** if the page is eligible. Compare the user-declared and
-   Google-selected canonical URLs in the inspection result.
-3. Under **Sitemaps**, submit `https://angad.onslate.in/sitemap.xml`.
-   Inspect the GitHub Pages homepage separately to confirm it declares Slate
-   as canonical. Keep GitHub Pages available; do not remove or block it.
-4. For urgent removal of the retired, unavailable site, select the verified old
-   `angad07.com` property, open **Removals → New request → Temporarily remove URL**,
-   enter `https://angad07.com/`, and choose **Remove all URLs with this prefix**.
-   Review that the selected property and prefix are the OLD domain before submitting.
-   This removal is temporary (about six months), and does not transfer ranking
-   signals or guarantee that the Slate URL will appear instead.
-5. Keep the retired content unavailable. If the old domain and its serving
-   infrastructure are still under your control, choose a permanent approach:
-   use HTTP 301/308 redirects to the corresponding Slate URLs for a site
-   migration, or return HTTP 404/410 for permanently removed content. For a
-   migration, use Search Console's **Change of Address** after working redirects
-   and ownership verification are in place. Do not block crawling in robots.txt.
-6. Update portfolio links in your GitHub profile, LinkedIn, and other profiles
-   to `https://angad.onslate.in/`.
-
-If the old Search Console property is inaccessible and the page is gone, follow
-Google's [Refresh Outdated Content](https://support.google.com/webmasters/answer/7041154)
-instructions to request a refresh of the exact old search-result URL.
-
-Indexing and removal requests are reviewed by Google. They do not guarantee a
-ranking, an immediate update, or an exact date when old results disappear.
-
-The canonical URL expresses a preference; Google chooses the canonical used in
-search results. Keep the sitemap and canonical tags consistent on both hosts.
+Update `<lastmod>` in `sitemap.xml`, and `dateModified` in the homepage JSON-LD,
+when page content changes in a meaningful way.
 
 ## Google documentation
 
 - [Canonical URLs and duplicate content](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
-- [Site moves with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
-- [Removals tool and permanent removal](https://support.google.com/webmasters/answer/9689846)
+- [Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
 - [Request recrawling](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)

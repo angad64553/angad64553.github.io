@@ -7,7 +7,7 @@ peer, not an afterthought.
 ## Files
 
 - `index.html` — all page content and structured data.
-- `site.css` — the only stylesheet (tokens, components, résumé, print, thank-you page).
+- `site.css` — the only stylesheet (tokens, components, résumé, print, thank-you and 404 pages).
 - `main.js` — theme, navigation, scroll spy, reveals, tilt, scroll-driven 3D,
   live GitHub data, and the Web3Forms contact form.
 - `scene.js` — the Three.js hero (ES module). Uses the vendored
@@ -57,15 +57,17 @@ All of it is disabled by `prefers-reduced-motion`.
 ## Content rules
 
 - No unverifiable metrics or self-awarded badges.
-- Mock interfaces are labeled "Concept UI"; project links point to real repos.
+- Mock interfaces are labeled "Concept UI" and marked `aria-hidden` and
+  `data-nosnippet`; project links point to real repos.
+- Project technology must match the linked repository.
 - One job title everywhere: **SDE & LMS Associate at AeroBay**.
 
 ## Verification
 
 ```bash
 node --check main.js && node --check scene.js
-python3 tests/verify_content.py   # fingerprints of content; regenerate on intentional copy changes
-npm run build
+python3 -B tests/verify_seo.py       # SEO, links, 404 page, sitemap, robots, facts
+python3 -B tests/verify_content.py   # content fingerprints; add --update after intentional changes
 python3 -m http.server 8000
 ```
 

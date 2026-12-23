@@ -1,0 +1,10 @@
+# Read by GitHub Pages when it publishes this repository.
+# These files are for working on the site. Without this list, Pages also
+# publishes them (and turns the Markdown files into indexable web pages).
+exclude:
+  - README.md
+  - DESIGN.md
+  - SEARCH-INDEXING.md
+  - build.mjs
+  - package.json
+  - tests

@@ -515,6 +515,8 @@ strong { font-weight: 500; }
 .site-orb i { position: absolute; inset: 8%; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent); transform: rotateX(70deg) rotateY(-14deg); }
 .site-orb i + i { inset: 0; border-color: color-mix(in srgb, var(--cyan) 50%, transparent); transform: rotateX(64deg) rotateY(26deg); }
 
+.mock-code .code-window { margin: 0; border: 0; border-radius: 0; min-height: 330px; }
+
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
 .about-grid .section-head { margin-bottom: 32px; }
@@ -875,9 +877,10 @@ strong { font-weight: 500; }
     a { color: inherit !important; }
 }
 
-/* ---------- Thank-you page ---------- */
+/* ---------- Thank-you and 404 pages ---------- */
 .thanks { min-height: 100svh; display: grid; place-items: center; padding: 24px; }
 .thanks-card { width: min(620px, 100%); padding: clamp(38px, 7vw, 74px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); text-align: center; }
 .thanks-mark { display: grid; width: 56px; height: 56px; place-items: center; margin: 0 auto 28px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--green) 40%, transparent); color: var(--green); font-size: 1.3rem; }
 .thanks-card h1 { margin: 14px 0 16px; font-size: clamp(2.6rem, 8vw, 4.4rem); font-weight: 500; letter-spacing: -.05em; line-height: 1; }
 .thanks-card > p:not(.kicker) { max-width: 410px; margin: 0 auto 32px; color: var(--text-soft); }
+.thanks-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }

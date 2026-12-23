@@ -1,8 +1,13 @@
-"""Guard the visual-only upgrade against changes to the original portfolio content."""
+"""Detect unintended changes to the homepage content.
+
+python3 -B tests/verify_content.py            compare with the saved fingerprints
+python3 -B tests/verify_content.py --update   save new ones after an intentional change
+"""
 from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 import json
+import sys
 
 
 class Portfolio(HTMLParser):
@@ -41,16 +46,21 @@ class Portfolio(HTMLParser):
 
 def fingerprints(path):
     page = Portfolio()
-    page.feed(Path(path).read_text())
+    page.feed(Path(path).read_text(encoding='utf-8'))
     return {key: sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
             for key, value in page.values.items()}
 
 
 if __name__ == '__main__':
     root = Path(__file__).resolve().parents[1]
-    expected = json.loads((root / 'tests/content-fingerprints.json').read_text())
+    saved = root / 'tests/content-fingerprints.json'
     actual = fingerprints(root / 'index.html')
+    if '--update' in sys.argv[1:]:
+        saved.write_text(json.dumps(actual, indent=2) + '\n')
+        print(f'Saved new fingerprints to {saved.relative_to(root)}')
+        sys.exit(0)
+    expected = json.loads(saved.read_text())
     changed = [key for key in expected if actual[key] != expected[key]]
     if changed:
-        raise SystemExit('Original content changed: ' + ', '.join(changed))
-    print('PASS: original text, links, sections, form, metadata, and structured data are unchanged.')
+        raise SystemExit('Content changed since the last saved fingerprints: ' + ', '.join(changed))
+    print('PASS: text, links, sections, form, metadata, and structured data match the saved fingerprints.')
