@@ -8,7 +8,6 @@ const SVG = 'http://www.w3.org/2000/svg';
 
 export function createInteractions({ hero, world, isOverview, onSelect, onHover, wake }) {
     const { rig } = world;
-    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
     const links = new Map([...hero.querySelectorAll('[data-planet]')].map((link) => [link.dataset.planet, link]));
 
     /* ---------- Labels, reticle and the line from the name to the Sun ---------- */
@@ -120,7 +119,7 @@ export function createInteractions({ hero, world, isOverview, onSelect, onHover,
             for (let i = 0; i < SLOTS.length && !clear; i += 1) if (free(boxAt(i))) { slot = i; clear = true; }
             if (!clear && target) slot = at.x + at.r + label.width + 20 < width ? 0 : 1;
             const box = boxAt(slot);
-            const show = !outside && !behindSun && (target || (finePointer.matches && clear));
+            const show = !outside && !behindSun && (target || clear);
             if (show) taken.push(box);
             if (slot !== label.slot) { label.slot = slot; label.element.classList.toggle('is-left', SLOTS[slot][0] < 0); }
             label.element.style.transform = `translate3d(${box.x.toFixed(1)}px, ${box.y.toFixed(1)}px, 0)`;
@@ -148,7 +147,10 @@ export function createInteractions({ hero, world, isOverview, onSelect, onHover,
     };
 
     const point = {};
-    /* The planet under a point, with room to spare around small ones. */
+    /*
+     * The planet under a point, with room to spare around small ones. The highlighted planet
+     * gets extra room, so a drifting planet does not slip away from a resting pointer.
+     */
     const pick = (x, y, reach) => {
         let best = null;
         let bestScore = 1;
@@ -158,7 +160,7 @@ export function createInteractions({ hero, world, isOverview, onSelect, onHover,
             world.project(id, point);
             if (!point.ahead) continue;
             const distance = Math.hypot(point.x - x, point.y - y);
-            const score = distance / Math.max(point.r + 8, reach);
+            const score = distance / (Math.max(point.r + 8, reach) * (id === hovered ? 1.4 : 1));
             if (point.depth > sun.depth && Math.hypot(point.x - sun.x, point.y - sun.y) < sun.r) continue;
             if (score < bestScore) { best = id; bestScore = score; }
         }
@@ -214,9 +216,12 @@ export function createInteractions({ hero, world, isOverview, onSelect, onHover,
         drag = null;
         hero.classList.remove('is-dragging');
         if (moved || event.type === 'pointercancel' || !isOverview()) return;
-        const id = pick(event.clientX, event.clientY, touch ? 34 : 26);
+        // With a mouse, open whatever is highlighted, even if it has drifted a little since.
+        const id = (!touch && hovered) || pick(event.clientX, event.clientY, touch ? 34 : 26);
         if (id) onSelect(id);
     };
+    // A tap ends with a simulated mouse press, which would take focus away from the panel it just opened.
+    hero.addEventListener('mousedown', (event) => { if (!isControl(event.target)) event.preventDefault(); });
     window.addEventListener('pointerup', release);
     window.addEventListener('pointercancel', release);
     document.documentElement.addEventListener('pointerleave', () => { setHovered(null); });
