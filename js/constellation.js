@@ -5,30 +5,31 @@
  *
  * To add a skill: give it a star with a position for wide and narrow screens,
  * then add its key to every place that uses it, in the order the line should run.
+ * A line may pass a star twice; it is drawn once.
  */
 const STARS = {
-    //                name               wide (1100 x 470)   tall (360 x 520)   label side
-    moodle: { name: 'Moodle', wide: [232, 118], tall: [92, 70], size: 6 },
-    php: { name: 'PHP', wide: [382, 196], tall: [196, 118], size: 6 },
-    mysql: { name: 'MySQL', wide: [270, 306], tall: [70, 196], size: 6 },
-    reporting: { name: 'SQL reporting', wide: [96, 214], tall: [34, 268], size: 3.5 },
-    schema: { name: 'Schema design', wide: [222, 420], tall: [62, 340], size: 3.5 },
-    tuning: { name: 'Query tuning', wide: [410, 366], tall: [156, 300], size: 3.5 },
-    docker: { name: 'Docker', wide: [476, 62], tall: [286, 48], size: 4.5 },
-    js: { name: 'JavaScript', wide: [586, 262], tall: [262, 216], size: 6 },
-    git: { name: 'Git & GitHub', wide: [548, 386], tall: [246, 388], size: 4.5 },
-    actions: { name: 'GitHub Actions', wide: [690, 438], tall: [130, 440], size: 3 },
-    html: { name: 'HTML5', wide: [706, 352], tall: [206, 338], size: 4 },
-    css: { name: 'CSS3', wide: [716, 178], tall: [232, 276], size: 4 },
-    jquery: { name: 'jQuery', wide: [826, 262], tall: [288, 160], size: 4 },
-    bootstrap: { name: 'Bootstrap', wide: [954, 330], tall: [270, 454], size: 3.5 },
-    csharp: { name: 'C#', wide: [846, 92], tall: [132, 154], size: 4.5 },
-    mvc: { name: '.NET MVC', wide: [984, 172], tall: [30, 126], size: 4.5 },
-    sqlserver: { name: 'SQL Server', wide: [640, 86], tall: [156, 224], size: 4.5 },
+    // Positions on a 1100 x 470 (wide) and a 360 x 520 (tall) sky. The label goes to the right unless a side is given.
+    moodle: { name: 'Moodle', wide: [235, 117, 'left'], tall: [92, 70, 'left'], size: 6 },
+    php: { name: 'PHP', wide: [432, 186], tall: [196, 122], size: 6 },
+    mysql: { name: 'MySQL', wide: [270, 306, 'left'], tall: [140, 239], size: 6 },
+    reporting: { name: 'SQL reporting', wide: [148, 202, 'left'], tall: [121, 133, 'left'], size: 3.5 },
+    schema: { name: 'Schema design', wide: [222, 422], tall: [64, 250, 'top'], size: 3.5 },
+    tuning: { name: 'Query tuning', wide: [415, 365], tall: [156, 300, 'left'], size: 3.5 },
+    docker: { name: 'Docker', wide: [477, 63], tall: [280, 44], size: 4.5 },
+    js: { name: 'JavaScript', wide: [535, 272, 'left'], tall: [240, 285], size: 6 },
+    git: { name: 'Git & GitHub', wide: [550, 388, 'left'], tall: [246, 391], size: 4.5 },
+    actions: { name: 'GitHub Actions', wide: [691, 438, 'left'], tall: [130, 440, 'left'], size: 3 },
+    html: { name: 'HTML5', wide: [707, 354], tall: [206, 338, 'left'], size: 4 },
+    css: { name: 'CSS3', wide: [717, 178], tall: [246, 233, 'top'], size: 4 },
+    jquery: { name: 'jQuery', wide: [832, 261], tall: [282, 199], size: 4 },
+    bootstrap: { name: 'Bootstrap', wide: [905, 336], tall: [232, 142], size: 3.5 },
+    csharp: { name: 'C#', wide: [890, 86], tall: [143, 181, 'top'], size: 4.5 },
+    mvc: { name: '.NET MVC', wide: [980, 172], tall: [44, 157, 'bottom'], size: 4.5 },
+    sqlserver: { name: 'SQL Server', wide: [641, 86, 'left'], tall: [116, 271, 'left'], size: 4.5 },
     linux: { name: 'Linux', wide: [806, 422], tall: [40, 396], size: 3.5 },
     aws: { name: 'AWS EC2', wide: [944, 444], tall: [58, 470], size: 3.5 },
     rest: { name: 'REST APIs', wide: [84, 60], tall: [170, 30], size: 3 },
-    java: { name: 'Java', wide: [1010, 52], tall: [192, 492], size: 3 }
+    java: { name: 'Java', wide: [1011, 51, 'left'], tall: [192, 492, 'left'], size: 3 }
 };
 
 /* Only skills backed by the role descriptions or the linked repositories. */
@@ -49,6 +50,14 @@ const PLACES = {
         path: ['git', 'html', 'js', 'css'],
         note: 'This portfolio: HTML, CSS and JavaScript with Three.js, published from GitHub.'
     }
+};
+
+/* Where a label sits next to a star of a given size. */
+const LABEL = {
+    right: (size) => [size + 9, 5, 'start'],
+    left: (size) => [-size - 9, 5, 'end'],
+    top: (size) => [0, -size - 11, 'middle'],
+    bottom: (size) => [0, size + 21, 'middle']
 };
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -76,7 +85,11 @@ export function drawSky(sky) {
         const { path } = PLACES[place];
         const layout = narrow.matches ? 'tall' : 'wide';
         lines.replaceChildren();
+        const drawn = new Set();
         for (let i = 1; i < path.length; i += 1) {
+            const pair = [path[i - 1], path[i]].sort().join();
+            if (drawn.has(pair)) continue;
+            drawn.add(pair);
             const [x1, y1] = STARS[path[i - 1]][layout];
             const [x2, y2] = STARS[path[i]][layout];
             const length = Math.hypot(x2 - x1, y2 - y1);
@@ -86,7 +99,7 @@ export function drawSky(sky) {
                 class: 'sky-line', pathLength: 1,
                 d: `M${x1 + (x2 - x1) * gap} ${y1 + (y2 - y1) * gap}L${x2 - (x2 - x1) * gap} ${y2 - (y2 - y1) * gap}`
             }, lines);
-            line.style.animationDelay = `${(i - 1) * 0.09}s`;
+            line.style.animationDelay = `${(drawn.size - 1) * 0.09}s`;
         }
         for (const [key, star] of Object.entries(stars)) star.classList.toggle('is-lit', path.includes(key));
     };
@@ -103,15 +116,15 @@ export function drawSky(sky) {
         lines = make('g', {}, svg);
         stars = {};
         for (const [key, star] of Object.entries(STARS)) {
-            const [x, y] = star[layout];
+            const [x, y, side = 'right'] = star[layout];
             const size = narrow.matches ? star.size * 0.8 : star.size;
             const group = make('g', { class: 'star', transform: `translate(${x} ${y})` }, svg);
             make('circle', { class: 'halo', r: size * 3.4 }, group);
             make('circle', { r: size }, group);
             // Invisible, but easier to point at than the star itself.
             make('circle', { r: 22, class: 'reach' }, group);
-            const right = x < width - (narrow.matches ? 92 : 130);
-            const text = make('text', { x: right ? size + 9 : -size - 9, y: 5, 'text-anchor': right ? 'start' : 'end' }, group);
+            const [dx, dy, anchor] = LABEL[side](size);
+            const text = make('text', { x: dx, y: dy, 'text-anchor': anchor }, group);
             text.textContent = star.name;
             group.addEventListener('pointerenter', () => describe(key));
             group.addEventListener('pointerleave', () => { note.textContent = PLACES[chosen].note; });

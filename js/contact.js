@@ -17,6 +17,8 @@ export function startContactForm(form) {
         const valid = isValid(field);
         field.closest('.field').classList.toggle('is-invalid', !valid);
         field.setAttribute('aria-invalid', String(!valid));
+        // Screen readers hear the explanation only while it applies.
+        if (valid) field.removeAttribute('aria-describedby'); else field.setAttribute('aria-describedby', `${field.id}-error`);
         return valid;
     };
     const report = (kind, ...content) => {
@@ -26,18 +28,24 @@ export function startContactForm(form) {
 
     required.forEach((field) => {
         field.addEventListener('blur', () => { if (field.value) mark(field); });
-        field.addEventListener('input', () => { if (field.closest('.is-invalid')) mark(field); });
+        field.addEventListener('input', () => {
+            if (field.closest('.is-invalid') && mark(field) && !form.querySelector('.is-invalid')) report('');
+        });
     });
 
+    let sending = false;
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
+        if (sending) return;
         const wrong = required.filter((field) => !mark(field));
         if (wrong.length) {
             wrong[0].focus();
             report('bad', 'Please complete the highlighted fields.');
             return;
         }
-        button.disabled = true;
+        // Not `disabled`, which would drop the keyboard focus from the button.
+        sending = true;
+        button.setAttribute('aria-disabled', 'true');
         label.textContent = 'Sending';
         report('', 'Sending your message.');
         try {
@@ -57,7 +65,8 @@ export function startContactForm(form) {
             mail.textContent = 'Email me directly';
             report('bad', 'That didn’t send. ', mail, ' instead.');
         } finally {
-            button.disabled = false;
+            sending = false;
+            button.removeAttribute('aria-disabled');
             label.textContent = 'Send message';
         }
     });

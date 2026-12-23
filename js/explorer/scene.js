@@ -112,7 +112,7 @@ export async function createScene({ canvas, tier, still, onProgress }) {
         sun.update(clock.surface);
         sky.update(clock.surface);
         rig.update(dt, clock.surface);
-        belt.update(clock.surface, dt, rig.presence('belt'));
+        belt.update(clock.surface, dt, rig.presence('belt'), rig.presence('jupiter'));
     };
 
     const applySize = () => {

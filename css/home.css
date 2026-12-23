@@ -102,7 +102,8 @@ main { position: relative; z-index: 1; }
 .is-arriving main > section { opacity: 1; transition: opacity 0.9s; }
 
 /* ---------- Openings: a planet and its introduction ---------- */
-.chapter { position: relative; overflow-x: clip; }
+/* Sections begin under the see-through bar, so links to them ignore its height. */
+.chapter { position: relative; overflow-x: clip; scroll-margin-top: calc(var(--header) * -1); }
 .opening { position: relative; min-height: 122svh; }
 .opening-copy {
     position: sticky; top: 0; min-height: 100svh; width: min(100% - var(--gutter) * 2, 73.75rem); margin-inline: auto; padding: var(--header) 0 5vh;
@@ -207,7 +208,8 @@ main { position: relative; z-index: 1; }
 .project-flip .project-figure { order: 2; }
 .project:not(.project-wide) .project-copy { margin-top: 24px; }
 .project h3 { font-size: clamp(1.4375rem, 2.1vw, 1.875rem); }
-.project h3 a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--glide); }
+/* Padding on links inside text adds room for a finger without moving anything. */
+.project h3 a { padding-block: 7px; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat content-box; transition: background-size 0.5s var(--glide); }
 .project h3 a:hover { background-size: 100% 1px; }
 .project-kind { margin: 6px 0 14px; color: var(--accent); }
 .project-copy > p:not([class]) { color: var(--muted); }
@@ -369,6 +371,8 @@ html:not(.js) .github-more { grid-template-columns: 1fr; }
     .role-when { display: flex; flex-wrap: wrap; gap: 0 14px; }
 }
 @media (max-width: 600px) {
+    .repos a { display: grid; gap: 2px; }
+    .repos span { text-align: left; }
     .place { font-size: 0.9375rem; }
     .opening-copy h2 { font-size: 1.8125rem; margin: 8px 0 14px; }
     .opening-copy .intro { font-size: 1.0625rem; line-height: 1.5; }
@@ -401,6 +405,7 @@ html:not(.js) .github-more { grid-template-columns: 1fr; }
     .hud { bottom: 12px; }
     .opening-copy h2 { font-size: 1.625rem; }
     .opening-copy { padding-bottom: 84px; }
+    .opening::before, .opening-right::before { background: linear-gradient(transparent 23%, rgba(4, 6, 15, 0.84) 37%, rgba(4, 6, 15, 0.9)); }
     .facts { margin-top: 14px; padding-top: 12px; gap: 6px 24px; font-size: 1rem; }
     .moons { margin-top: 14px; }
     .moons a { min-height: 48px; }

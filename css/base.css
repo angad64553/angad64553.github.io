@@ -126,6 +126,8 @@ code, pre, .code { font-family: var(--mono); font-stretch: 100%; }
     opacity: 0; transition: opacity 0.35s;
 }
 .site-header.is-solid::before { opacity: 1; }
+/* Over white sheets a see-through bar would turn grey. */
+[data-theme='light'] .site-header::before { background: rgba(6, 10, 26, 0.94); }
 /* Before the bar turns solid, a soft shade keeps the menu readable over the Sun. */
 .site-header::after { content: ''; position: absolute; z-index: -2; inset: 0 0 -46px; background: linear-gradient(rgba(4, 6, 15, 0.78), rgba(4, 6, 15, 0.4) 55%, transparent); pointer-events: none; }
 .site-header.is-solid::after { opacity: 0; }
@@ -185,7 +187,7 @@ code, pre, .code { font-family: var(--mono); font-stretch: 100%; }
 .button-primary { background: var(--action-fill); border-color: transparent; color: var(--action-ink); }
 .button-primary:hover { background: #fff; border-color: transparent; }
 [data-theme='light'] .sheet .button-primary:hover { background: #1c3175; }
-.button[disabled] { opacity: 0.6; cursor: progress; }
+.button[aria-disabled='true'] { opacity: 0.6; cursor: progress; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 26px; }
 .link {
     display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--action);
@@ -221,7 +223,7 @@ code, pre, .code { font-family: var(--mono); font-stretch: 100%; }
 .footer-return { display: inline-flex; align-items: center; gap: 18px; min-height: 56px; text-decoration: none; font-size: 1.25rem; font-weight: 560; font-stretch: 118%; justify-self: start; }
 .footer-return small { display: block; font-size: 0.9375rem; font-weight: 400; font-stretch: 100%; color: var(--faint); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0 22px; grid-column: 1 / -1; grid-row: 2; }
-.footer-links a, .footer-note a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+.footer-links a, .footer-note a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--muted); text-decoration: none; }
 .footer-links a:hover, .footer-note a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 5px; }
 .footer-social { display: flex; gap: 2px; margin-right: -10px; grid-column: 2; grid-row: 1; }
 .footer-social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--muted); transition: color 0.2s, background-color 0.2s; }

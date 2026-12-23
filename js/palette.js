@@ -82,7 +82,7 @@ export async function createPalette({ base, toggleTheme }) {
     const field = make('div', 'palette-field');
     const input = Object.assign(make('input'), { type: 'text', placeholder: 'Search sections, projects and actions', autocomplete: 'off', spellcheck: false });
     for (const [name, value] of [['role', 'combobox'], ['aria-expanded', 'true'], ['aria-controls', 'palette-list'], ['aria-autocomplete', 'list'], ['aria-label', 'Search sections, projects and actions'], ['enterkeyhint', 'go']]) input.setAttribute(name, value);
-    const cancel = make('button', 'palette-close', 'Esc');
+    const cancel = make('button', 'palette-close', matchMedia('(pointer: coarse)').matches ? 'Close' : 'Esc');
     cancel.type = 'button';
     cancel.setAttribute('aria-label', 'Close search');
     field.append(icon('search'), input, cancel);

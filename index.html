@@ -35,6 +35,7 @@
     <meta name="twitter:image:alt" content="Angad Sharma, Software Developer and LMS Associate, beside a 3D solar system">
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preload" href="assets/fonts/orrery-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/home.css">
@@ -224,10 +225,10 @@
                 <p data-panel="lead"></p>
                 <p data-panel="intro"></p>
                 <div class="actions">
-                    <a class="button button-primary" data-panel="explore" href="#about"></a>
+                    <a class="button button-primary" data-panel="explore" href="#about">Explore About</a>
                     <div class="stepper" role="group" aria-label="Other planets">
-                        <button class="tool" type="button" data-panel="previous"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#left"/></svg></button>
-                        <button class="tool" type="button" data-panel="next"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"/></svg></button>
+                        <button class="tool" type="button" data-panel="previous" aria-label="Previous planet"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#left"/></svg></button>
+                        <button class="tool" type="button" data-panel="next" aria-label="Next planet"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#right"/></svg></button>
                     </div>
                 </div>
                 <button class="panel-close" type="button" data-panel="close"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#home"/></svg> Back to the solar system</button>
@@ -662,12 +663,12 @@
                         <div class="form-row">
                             <div class="field">
                                 <label for="form-name">Your name</label>
-                                <input type="text" name="name" id="form-name" autocomplete="name" required aria-describedby="form-name-error">
+                                <input type="text" name="name" id="form-name" autocomplete="name" required>
                                 <p class="field-error" id="form-name-error">Please enter your name.</p>
                             </div>
                             <div class="field">
                                 <label for="form-email">Email address</label>
-                                <input type="email" name="email" id="form-email" autocomplete="email" required aria-describedby="form-email-error">
+                                <input type="email" name="email" id="form-email" autocomplete="email" required>
                                 <p class="field-error" id="form-email-error">Enter a valid email address.</p>
                             </div>
                         </div>
@@ -677,7 +678,7 @@
                         </div>
                         <div class="field">
                             <label for="form-message">Your message</label>
-                            <textarea name="message" id="form-message" rows="5" required aria-describedby="form-message-error"></textarea>
+                            <textarea name="message" id="form-message" rows="5" required></textarea>
                             <p class="field-error" id="form-message-error">Please add a short message.</p>
                         </div>
                         <div class="form-foot">

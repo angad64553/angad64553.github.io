@@ -1,6 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="18" fill="#0a0a0b"/>
-  <circle cx="32" cy="32" r="24" fill="none" stroke="#32333a"/>
-  <path d="M18 43 29.2 18h5.5L46 43h-6.7l-2.4-6H26.8l-2.3 6H18Zm10.7-11h6.4L32 23.6 28.7 32Z" fill="#f2f0eb"/>
-  <circle cx="46" cy="18" r="4" fill="#9ea8ff"/>
+  <radialGradient id="sun" cx="0.42" cy="0.38" r="0.7">
+    <stop offset="0" stop-color="#fff3d6"/>
+    <stop offset="0.45" stop-color="#ffc56b"/>
+    <stop offset="1" stop-color="#e8762c"/>
+  </radialGradient>
+  <rect width="64" height="64" rx="15" fill="#080d22"/>
+  <g fill="none" stroke-width="3.2" transform="rotate(-24 32 32)">
+    <path d="M7.5 32a24.5 10 0 0 1 49 0" stroke="#4d689f"/>
+    <circle cx="32" cy="32" r="13.5" fill="url(#sun)"/>
+    <path d="M7.5 32a24.5 10 0 0 0 49 0" stroke="#8fb8ff"/>
+    <circle cx="54.6" cy="33.6" r="6.6" fill="#e8eeff" stroke="#080d22" stroke-width="2.6"/>
+  </g>
 </svg>
